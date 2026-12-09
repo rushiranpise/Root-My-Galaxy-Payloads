@@ -68,6 +68,7 @@ APP_PUBLISH_RECIPES := \
   e3q-S928USQS6DZF2=stable \
   pa2q-S9360ZCSCCZG1=all \
   pa3q-S938U1UEUDDZJB=all \
+  pa3q-S938U1UESEDZK6=all \
   psq-S9370ZCS9CZG1=all \
   q7q-F966BXXSBBZG3=all \
   q7q-F966USQSBBZG3=all \
@@ -121,18 +122,18 @@ APP_RELEASE_OPT := -O2
 APP_RELEASE_LINK_FLAGS := -Wl,--gc-sections -Wl,--icf=all -s
 endif
 
-ifeq ($(TARGET),pa3q-S938U1UEUDDZJB)
-# The DDZJB chain is SamTimer's verified standalone timer exploit.  It stays a
+ifneq ($(filter pa3q-S938U1UEUDDZJB pa3q-S938U1UESEDZK6,$(TARGET)),)
+# The S938U1 timer chain is SamTimer's standalone timer exploit.  It stays a
 # separate executable because it re-execs /proc/self/exe; the app payload is a
 # supervisor that embeds it (and uhexec) and stages both at run time.
-TIMER_SRC := src/targets/pa3q-S938U1UEUDDZJB/cve98260/timer.c
+TIMER_SRC := src/targets/$(TARGET)/cve98260/timer.c
 TIMER_BIN := $(OUTDIR)/cve-2026-98260-timer
-UHEXEC_BIN := src/targets/pa3q-S938U1UEUDDZJB/cve98260/uhexec
+UHEXEC_BIN := src/targets/$(TARGET)/cve98260/uhexec
 TIMER_BLOB := $(OUTDIR)/cve-2026-98260-timer-blob.S
 UHEXEC_BLOB := $(OUTDIR)/cve-2026-98260-uhexec-blob.S
 TARGET_CFLAGS += -Isrc/targets/$(TARGET) -Isrc/targets/$(TARGET)/cve98260
 APP_PRELOAD_SRCS := \
-  src/targets/pa3q-S938U1UEUDDZJB/payload.c \
+  src/targets/$(TARGET)/payload.c \
   $(TIMER_BLOB) \
   $(UHEXEC_BLOB)
 PRELOAD_SRCS := $(APP_PRELOAD_SRCS)
@@ -144,14 +145,10 @@ $(TIMER_BIN): $(TIMER_SRC) | $(OUTDIR)
 	  -fdata-sections $< -o $@
 
 $(TIMER_BLOB): $(TIMER_BIN) | $(OUTDIR)
-	printf '.section .rodata\n.global cve98260_timer_start\n' \
-	  'cve98260_timer_start:\n.incbin "%s"\n' \
-	  '.global cve98260_timer_end\ncve98260_timer_end:\n' "$<" > $@
+	printf '.section .rodata\n.global cve98260_timer_start\ncve98260_timer_start:\n.incbin "%s"\n.global cve98260_timer_end\ncve98260_timer_end:\n' "$<" > $@
 
 $(UHEXEC_BLOB): $(UHEXEC_BIN) | $(OUTDIR)
-	printf '.section .rodata\n.global cve98260_uhexec_start\n' \
-	  'cve98260_uhexec_start:\n.incbin "%s"\n' \
-	  '.global cve98260_uhexec_end\ncve98260_uhexec_end:\n' "$<" > $@
+	printf '.section .rodata\n.global cve98260_uhexec_start\ncve98260_uhexec_start:\n.incbin "%s"\n.global cve98260_uhexec_end\ncve98260_uhexec_end:\n' "$<" > $@
 endif
 
 COMMON_CFLAGS := \
