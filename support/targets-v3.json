@@ -59,9 +59,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-pa2q-S9360ZCSCCZG1-kdp",
-        "size": 5088200,
-        "sha256": "ae42b567fc334e446f6c7942b567db1cf5caf56a624c2ec6d5aaab64b47e3d15",
-        "version": "3.3.0"
+        "size": 5146888,
+        "sha256": "413a1cc852fa67c6103238acd5dba7a274039d73298dc594c39b71558e4ed28c",
+        "version": "3.3.1"
       }
     },
     {
@@ -115,9 +115,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-psq-S9370ZCS9CZG1-kdp",
-        "size": 5088200,
-        "sha256": "a62003f90f35edf69733619fadf90899aee9b9e57906fa31609de15543ec65ab",
-        "version": "3.3.0"
+        "size": 5146888,
+        "sha256": "c2d7489b2537ad3b1c23cac3261e63dd4218ad7a065bd54eb00dcc59782760c1",
+        "version": "3.3.1"
       }
     },
     {
@@ -211,9 +211,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-e3q-S928USQS6DZF2-kdp",
-        "size": 5103304,
-        "sha256": "c9badf60f50e505631fb5753b827e2574427fef0f1f74594bf43416a06464d10",
-        "version": "3.3.0"
+        "size": 5166472,
+        "sha256": "1e662dea1bda247bc3a1dba7e6cc0111c40404ffdf791bd53d51658fa6651553",
+        "version": "3.3.1"
       }
     },
     {
@@ -265,9 +265,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-e3q-S928BXXS6DZF2-kdp",
-        "size": 5103304,
-        "sha256": "fe5ee77e5d1b31ef01147433002433d3cb5db4ce7960252f6e88a537b4629bdd",
-        "version": "3.3.0"
+        "size": 5166472,
+        "sha256": "895fe49aebad5db012422dc79cb77a2c7e7a0372d67b3b1ea9d7239636e0fe8d",
+        "version": "3.3.1"
       }
     },
     {
@@ -324,9 +324,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-e2s-S926BXXUEDZDR-kdp",
-        "size": 5103304,
-        "sha256": "400be934558ab254e43a754a68f4e24cf3a1473646224bc3b59160a179ec549a",
-        "version": "3.3.0"
+        "size": 5166472,
+        "sha256": "feb7bc30469a1c9967caa12f8693affe044fa983d83c67d499df6e0cd48409c9",
+        "version": "3.3.1"
       }
     },
     {
@@ -377,9 +377,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-e1s-S921BXXSFDZE1-kdp",
-        "size": 5103304,
-        "sha256": "84f48cec53237910662b1013d30d47eaba0d970e51c7f4d050107c5dbec51340",
-        "version": "3.3.0"
+        "size": 5166472,
+        "sha256": "712d2f473cc30b53814dfde7ee61f82f240fb286b78d2b0b02bcad243835fd2b",
+        "version": "3.3.1"
       }
     },
     {
@@ -429,9 +429,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-A566EXXSCCZG6-kdp",
-        "size": 5088200,
-        "sha256": "df8f96264b23f3cb493ff5e765ae737ca654acdbb68c748a486062a6da640512",
-        "version": "3.3.0"
+        "size": 5146760,
+        "sha256": "62dc36b93161607fe688058dc1e9447b47dd06fc8e3e23c7693c0dca6de8c3f9",
+        "version": "3.3.1"
       }
     },
     {
@@ -479,9 +479,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-A366WVLS3AYG1-kdp",
-        "size": 5088200,
-        "sha256": "a69602357c67d14f458c5e6ca82d5d051a6562e9c6b480b1022d5fb744b88859",
-        "version": "3.3.0"
+        "size": 5146888,
+        "sha256": "5068e52ffb00d20e5c7a536407d23f123cbb735c7472c08cdbf9b2add7a0bc31",
+        "version": "3.3.1"
       }
     },
     {
@@ -530,9 +530,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-dm3q-S918BXXSAFZF5-kdp",
-        "size": 5105552,
-        "sha256": "a2cd6c61f73b36867805e3e1e6a412a1d73513e13547da0c44b0f712e23801d4",
-        "version": "3.3.0"
+        "size": 5168008,
+        "sha256": "1f5e73d8976e361b724bd7b4cd0f37f79dcee2f60a3db799322f93b3c58c8c41",
+        "version": "3.3.1"
       }
     },
     {
@@ -583,9 +583,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-A536EXXSNGZG3-kdp",
-        "size": 5092552,
-        "sha256": "71aeee19aec430a4dc706bead0492bee22731b318adbb6f824db75cd9c3f4066",
-        "version": "3.3.0"
+        "size": 5156104,
+        "sha256": "3635c0c4bf1aa512dd5f8a1b6a09d7684bdbd853bb64c4bdb53dc2190f71e9c7",
+        "version": "3.3.1"
       }
     },
     {
@@ -635,9 +635,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-dm3q-S9180ZHS8FZF5-kdp",
-        "size": 5105552,
-        "sha256": "07f1d207bafbb95ac754bc75839da4407beba556f17ac8a3ac1ca4b86c065f08",
-        "version": "3.3.0"
+        "size": 5168008,
+        "sha256": "fb7c67d0970e72fe5ebbc7004a04f333126ed4948f9ec508bc232616c2ed66cc",
+        "version": "3.3.1"
       }
     },
     {
@@ -686,9 +686,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-e1s-S921NKSSFDZF3-kdp",
-        "size": 5103304,
-        "sha256": "22623fd763b7b4426561ce099f554a9db75f9200cbab53ff0d02eaa022ab0548",
-        "version": "3.3.0"
+        "size": 5166472,
+        "sha256": "b3406b11c6820bcd8f37ab6f78cbdb0063db105ef1fa3446a59a219204e2088e",
+        "version": "3.3.1"
       }
     },
     {
@@ -738,9 +738,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-dm1q-S911U1UES6DYI3-kdp",
-        "size": 5105552,
-        "sha256": "229fe26ca19f1f948dfe8c43aca5c76ac252ae99d347cf7cdb9a52c811d735f9",
-        "version": "3.3.0"
+        "size": 5168008,
+        "sha256": "3c1cc397d56fa155a018619d44f72f042d575681001f4a27cf8159e653bb94d4",
+        "version": "3.3.1"
       }
     },
     {
@@ -789,9 +789,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-r12s-S721BXXSCDZF3-kdp",
-        "size": 5103304,
-        "sha256": "0ff9dfd6a149bdd239e10b8ce55279316888e0e38c2ffc2aa44611c414dc9fa6",
-        "version": "3.3.0"
+        "size": 5166472,
+        "sha256": "0f8af4e944b7f5f98ca788e4c433fafef633e2d06e5a9c882abe0663f0ce80f1",
+        "version": "3.3.1"
       }
     },
     {
@@ -846,9 +846,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-gts9-X710XXS6EZF1-kdp",
-        "size": 5105552,
-        "sha256": "bce63bfb3a3882bec07255354b612c5fec30b53840d7c6d6127cd47bf1850819",
-        "version": "3.3.0"
+        "size": 5168008,
+        "sha256": "6a9fbb7505ddd3e642455dc08fa83d2fd2fd13dd52d2bd090c365b9a192f1490",
+        "version": "3.3.1"
       }
     },
     {
@@ -907,9 +907,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-e3q-S9280ZCS6DZF2-kdp",
-        "size": 5103304,
-        "sha256": "86c0cc468441ffe992e018d688dc505429af79596c8f1566d7ea6e9c913e6851",
-        "version": "3.3.0"
+        "size": 5166472,
+        "sha256": "56ccc8846a2e26b75c304b69bd9eceb2170dbc06ab9c34104c39746b2ba63ea6",
+        "version": "3.3.1"
       }
     },
     {
@@ -949,8 +949,8 @@
       }
     },
     {
-      "payloadId": "pa3q-S938USQSCCZF9-ksu330",
-      "displayName": "Galaxy S25 Ultra | KernelSU 3.3.0 (test)",
+      "payloadId": "pa3q-S938USQSCCZF9-ksu331",
+      "displayName": "Galaxy S25 Ultra | KernelSU 3.3.1 (test)",
       "models": ["SM-S938U1"],
       "kernelVersions": ["6.6.98"],
       "exploit": {
@@ -959,9 +959,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-pa3q-S938USQSCCZF9-kdp",
-        "size": 5088072,
-        "sha256": "c659b20254d09709d4bda053bb41f3d283bb0610001f00294ae015605178ef9e",
-        "version": "3.3.0"
+        "size": 5146760,
+        "sha256": "a5a106aa3443847f2bf00841743b16a1476cc29a536f04be247eb5cbc408bb39",
+        "version": "3.3.1"
       }
     },
     {
@@ -1067,9 +1067,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-pa3q-S938U1UESEDZK6-kdp",
-        "size": 5096872,
-        "sha256": "082e4fa1bbfb3306052c075e3139511084baba7d80af930d919070892d9e63e0",
-        "version": "3.3.0"
+        "size": 5146888,
+        "sha256": "90503f039dad8ed1983f711bae38913672bc17bdd51c386e2f59ba5a5ba8b395",
+        "version": "3.3.1"
       }
     },
     {
@@ -1120,9 +1120,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-pa2q-S936BXXSEDZL1-kdp",
-        "size": 5096872,
-        "sha256": "bcb73cc970217fe3e4421e9cef791fede9206be34bf7260eb49c72f0c1c11e93",
-        "version": "3.3.0"
+        "size": 5146920,
+        "sha256": "23506a30f6f74d8d4aa490ad68faa1ad0c88882e79bd16b66b24b5a7f57fba2b",
+        "version": "3.3.1"
       }
     },
     {
@@ -1173,9 +1173,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-pa3q-S938BXXSEDZL1-kdp",
-        "size": 5096872,
-        "sha256": "0207e27dd50f664b3bf5dacb28bd3f6ce1cf86a04c571c93309f154e23656ca4",
-        "version": "3.3.0"
+        "size": 5146888,
+        "sha256": "86821b7da4e209379605ba5b2bbcc45f82eb86e66f91d45b3a4676aaa495bc39",
+        "version": "3.3.1"
       }
     },
     {
