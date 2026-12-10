@@ -70,6 +70,7 @@ APP_PUBLISH_RECIPES := \
   pa2q-S936BXXSEDZL1=all \
   pa3q-S938U1UEUDDZJB=all \
   pa3q-S938U1UESEDZK6=all \
+  pa3q-S9380ZHSFDZL1=all \
   pa3q-S938BXXSEDZL1=all \
   psq-S9370ZCS9CZG1=all \
   q7q-F966BXXSBBZG3=all \
@@ -124,7 +125,7 @@ APP_RELEASE_OPT := -O2
 APP_RELEASE_LINK_FLAGS := -Wl,--gc-sections -Wl,--icf=all -s
 endif
 
-ifneq ($(filter pa3q-S938U1UEUDDZJB pa3q-S938U1UESEDZK6 pa3q-S938BXXSEDZL1 pa2q-S936BXXSEDZL1,$(TARGET)),)
+ifneq ($(filter pa3q-S938U1UEUDDZJB pa3q-S938U1UESEDZK6 pa3q-S938BXXSEDZL1 pa3q-S9380ZHSFDZL1 pa2q-S936BXXSEDZL1,$(TARGET)),)
 # The S938U1 timer chain is SamTimer's standalone timer exploit.  It stays a
 # separate executable because it re-execs /proc/self/exe; the app payload is a
 # supervisor that embeds it (and uhexec) and stages both at run time.
