@@ -65,8 +65,8 @@
       }
     },
     {
-      "payloadId": "pa2q-S9360ZCSCCZG1-ksun341",
-      "displayName": "Galaxy S25+ | Kernel 6.6.98 | KernelSU-Next 3.4.1 (test)",
+      "payloadId": "pa2q-S9360ZCSCCZG1-ksun342",
+      "displayName": "Galaxy S25+ | Kernel 6.6.98 | KernelSU-Next 3.4.2 (test)",
       "models": [
         "SM-S9360"
       ],
@@ -78,9 +78,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-pa2q-S9360ZCSCCZG1-kdp",
-        "size": 4253440,
-        "sha256": "f228f69c62435cc02cd806e9177c59e30623e8c1f16d4e60fccd8770027fb31f",
-        "version": "3.4.1"
+        "size": 4283544,
+        "sha256": "106eaae1f0a77da7604c12697af949b2f58e65546d86dac1f7071f97337c357e",
+        "version": "3.4.2"
       }
     },
     {
@@ -140,8 +140,8 @@
       }
     },
     {
-      "payloadId": "psq-S9370ZCS9CZG1-ksun341",
-      "displayName": "Galaxy S25 Edge | Kernel 6.6.98 | KernelSU-Next 3.4.1 (test)",
+      "payloadId": "psq-S9370ZCS9CZG1-ksun342",
+      "displayName": "Galaxy S25 Edge | Kernel 6.6.98 | KernelSU-Next 3.4.2 (test)",
       "models": [
         "SM-S9370"
       ],
@@ -153,9 +153,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-psq-S9370ZCS9CZG1-kdp",
-        "size": 4253440,
-        "sha256": "cdb19f531ee52b3f7279db800e5043055fe0c8bf36a872b9e4dddc89d5bb4986",
-        "version": "3.4.1"
+        "size": 4283544,
+        "sha256": "b6d63e2a347e243da57c6dec6f6473cd1236b4adb45ac1d377e26ff5c7192651",
+        "version": "3.4.2"
       }
     },
     {
@@ -234,8 +234,8 @@
       }
     },
     {
-      "payloadId": "e3q-S928USQS6DZF2-ksun341",
-      "displayName": "Galaxy S24 Ultra | Kernel 6.1.145 | KernelSU-Next 3.4.1 (test)",
+      "payloadId": "e3q-S928USQS6DZF2-ksun342",
+      "displayName": "Galaxy S24 Ultra | Kernel 6.1.145 | KernelSU-Next 3.4.2 (test)",
       "models": ["SM-S928U1", "SM-S928W"],
       "kernelVersions": ["6.1.145"],
       "flavor": "kernelsu-next",
@@ -245,9 +245,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-e3q-S928USQS6DZF2-kdp",
-        "size": 4274688,
-        "sha256": "b591ab955b4d69075a6e9bbe1985c39b3fd6c8dedc9f2c1f49e35ac949f3af2f",
-        "version": "3.4.1"
+        "size": 4309400,
+        "sha256": "73554723cc00d1c71aa199b7b9e8959aaa919302e02d494dfef2731b791ee7dc",
+        "version": "3.4.2"
       }
     },
     {
@@ -292,8 +292,8 @@
       }
     },
     {
-      "payloadId": "e3q-S928BXXS6DZF2-ksun341",
-      "displayName": "Galaxy S24 Ultra (International) | Kernel 6.1.145 | KernelSU-Next 3.4.1 (test)",
+      "payloadId": "e3q-S928BXXS6DZF2-ksun342",
+      "displayName": "Galaxy S24 Ultra (International) | Kernel 6.1.145 | KernelSU-Next 3.4.2 (test)",
       "models": [
         "SM-S928B"
       ],
@@ -307,9 +307,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-e3q-S928BXXS6DZF2-kdp",
-        "size": 4274688,
-        "sha256": "90dc1068fea5af32008015d7642159669cbaff9a50a28269ef3d996901e86dca",
-        "version": "3.4.1"
+        "size": 4309400,
+        "sha256": "ce491bed5442624005d1dceb803fe2f2b14683db055085c1e322d6f8a1296813",
+        "version": "3.4.2"
       }
     },
     {
@@ -348,8 +348,8 @@
       }
     },
     {
-      "payloadId": "e2s-S926BXXUEDZDR-ksun341",
-      "displayName": "Galaxy S24+ | Kernel 6.1.157 | KernelSU-Next 3.4.1 (test)",
+      "payloadId": "e2s-S926BXXUEDZDR-ksun342",
+      "displayName": "Galaxy S24+ | Kernel 6.1.157 | KernelSU-Next 3.4.2 (test)",
       "models": ["SM-S926B"],
       "kernelVersions": ["6.1.157"],
       "flavor": "kernelsu-next",
@@ -360,9 +360,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-e2s-S926BXXUEDZDR-kdp",
-        "size": 4274560,
-        "sha256": "25ee39a93c76f26b257d2debc9d03495be26138582a388fe6f2a9a86fb1cb3b3",
-        "version": "3.4.1"
+        "size": 4309400,
+        "sha256": "43745d9677c0f8760006d369f446a91614125e515c526d4d0412249cd362eac1",
+        "version": "3.4.2"
       }
     },
     {
@@ -401,8 +401,8 @@
       }
     },
     {
-      "payloadId": "e1s-S921BXXSFDZE1-ksun341",
-      "displayName": "Galaxy S24 | Kernel 6.1.157 | KernelSU-Next 3.4.1 (test)",
+      "payloadId": "e1s-S921BXXSFDZE1-ksun342",
+      "displayName": "Galaxy S24 | Kernel 6.1.157 | KernelSU-Next 3.4.2 (test)",
       "models": ["SM-S921B"],
       "kernelVersions": ["6.1.157"],
       "flavor": "kernelsu-next",
@@ -413,9 +413,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-e1s-S921BXXSFDZE1-kdp",
-        "size": 4274560,
-        "sha256": "0832f5e5ca86989d66b0294755b62fee4846adec23a1933e34b4d99166b96869",
-        "version": "3.4.1"
+        "size": 4309432,
+        "sha256": "811e7b415fbba78cd3df4930c1e6adabe0f0c6b03b5b4c9463f57bc6693dc2c3",
+        "version": "3.4.2"
       }
     },
     {
@@ -435,8 +435,8 @@
       }
     },
     {
-      "payloadId": "essi-A566EXXSCCZG6-ksun341",
-      "displayName": "Galaxy A56 5G | Kernel 6.6.102 | KernelSU-Next 3.4.1 (test)",
+      "payloadId": "essi-A566EXXSCCZG6-ksun342",
+      "displayName": "Galaxy A56 5G | Kernel 6.6.102 | KernelSU-Next 3.4.2 (test)",
       "models": ["SM-A5660", "SM-A566B", "SM-A566E", "SM-A566S", "SM-A566U1", "SM-A566W"],
       "kernelVersions": ["6.6.102"],
       "flavor": "kernelsu-next",
@@ -446,9 +446,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-A566EXXSCCZG6-kdp",
-        "size": 4253440,
-        "sha256": "63fffa3fd3a57e2b2d65f78b36eb8a415894c2ec7d7595e255ea73e3ff536ce5",
-        "version": "3.4.1"
+        "size": 4283544,
+        "sha256": "184100aa39224fc7724c8890e3517fb7e739cb381505bbd9956a243a594142ae",
+        "version": "3.4.2"
       }
     },
     {
@@ -485,8 +485,8 @@
       }
     },
     {
-      "payloadId": "a36xq-A366WVLS3AYG1-ksun341",
-      "displayName": "Galaxy A36 5G | Kernel 6.6.46 | KernelSU-Next 3.4.1 (test)",
+      "payloadId": "a36xq-A366WVLS3AYG1-ksun342",
+      "displayName": "Galaxy A36 5G | Kernel 6.6.46 | KernelSU-Next 3.4.2 (test)",
       "models": ["SM-A366W"],
       "kernelVersions": ["6.6.46"],
       "flavor": "kernelsu-next",
@@ -496,9 +496,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-A366WVLS3AYG1-kdp",
-        "size": 4253440,
-        "sha256": "452cad26faa40f16bfc72d150c55f0b86d50961afd839d372b6706ecfa1ae706",
-        "version": "3.4.1"
+        "size": 4283544,
+        "sha256": "facc89edf07b794752db54967069da1c21ab64716a702a6166a699b3279c12bc",
+        "version": "3.4.2"
       }
     },
     {
@@ -554,8 +554,8 @@
       }
     },
     {
-      "payloadId": "dm3q-S918BXXSAFZF5-ksun341",
-      "displayName": "Galaxy S23 Ultra SM-S918B | Kernel 5.15.189 (S918BXXSAFZF5) | KernelSU-Next 3.4.1 (test)",
+      "payloadId": "dm3q-S918BXXSAFZF5-ksun342",
+      "displayName": "Galaxy S23 Ultra SM-S918B | Kernel 5.15.189 (S918BXXSAFZF5) | KernelSU-Next 3.4.2 (test)",
       "models": ["SM-S918B"],
       "kernelVersions": ["5.15.189"],
       "flavor": "kernelsu-next",
@@ -566,9 +566,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-dm3q-S918BXXSAFZF5-kdp",
-        "size": 4271360,
-        "sha256": "8ff72ca12ddf223fe4fde7c4031c0bd1b81167fd9a668ef69f91c79e6decd2a6",
-        "version": "3.4.1"
+        "size": 4304792,
+        "sha256": "0bc4e81037f4e5e7adf9e6c9f9e40b7c9d885bc707dc87b56b5d0d2454354bba",
+        "version": "3.4.2"
       }
     },
     {
@@ -607,8 +607,8 @@
       }
     },
     {
-      "payloadId": "a53x-A536EXXSNGZG3-ksun341",
-      "displayName": "Galaxy A53 5G | Kernel 5.10.237 | KernelSU-Next 3.4.1 (test)",
+      "payloadId": "a53x-A536EXXSNGZG3-ksun342",
+      "displayName": "Galaxy A53 5G | Kernel 5.10.237 | KernelSU-Next 3.4.2 (test)",
       "models": ["SM-A536E"],
       "kernelVersions": ["5.10.237"],
       "flavor": "kernelsu-next",
@@ -619,9 +619,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-A536EXXSNGZG3-kdp",
-        "size": 4257024,
-        "sha256": "569850719024df4b09822825fd3ae29a7b0cc51f60b3c85172f97e8df4a6a8cf",
-        "version": "3.4.1"
+        "size": 4291608,
+        "sha256": "df013e7aafd7fa16f56f46f3e3f083edf903d3ed91d2f62a8f61ba76ab5c413a",
+        "version": "3.4.2"
       }
     },
     {
@@ -658,8 +658,8 @@
       }
     },
     {
-      "payloadId": "dm3q-S9180ZHS8FZF5-ksun341",
-      "displayName": "Galaxy S23 Ultra | Kernel 5.15.189 | KernelSU-Next 3.4.1 (test)",
+      "payloadId": "dm3q-S9180ZHS8FZF5-ksun342",
+      "displayName": "Galaxy S23 Ultra | Kernel 5.15.189 | KernelSU-Next 3.4.2 (test)",
       "models": ["SM-S9180", "SM-S918N", "SM-S918Q", "SM-S918U", "SM-S918W", "SM-S918U1"],
       "kernelVersions": ["5.15.189"],
       "flavor": "kernelsu-next",
@@ -669,9 +669,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-dm3q-S9180ZHS8FZF5-kdp",
-        "size": 4271360,
-        "sha256": "f23ede9b3ac7c4cd989e1f849be74b575f503911d2c72901a4460c31bb1ea713",
-        "version": "3.4.1"
+        "size": 4304792,
+        "sha256": "520166c808bd3d986a54b7f0df4265ac88b4d25f433f1eed293fa058049f5221",
+        "version": "3.4.2"
       }
     },
     {
@@ -710,8 +710,8 @@
       }
     },
     {
-      "payloadId": "e1s-S921NKSSFDZF3-ksun341",
-      "displayName": "Galaxy S24 | Kernel 6.1.157 | KernelSU-Next 3.4.1 (test)",
+      "payloadId": "e1s-S921NKSSFDZF3-ksun342",
+      "displayName": "Galaxy S24 | Kernel 6.1.157 | KernelSU-Next 3.4.2 (test)",
       "models": ["SM-S921N"],
       "kernelVersions": ["6.1.157"],
       "flavor": "kernelsu-next",
@@ -722,9 +722,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-e1s-S921NKSSFDZF3-kdp",
-        "size": 4274560,
-        "sha256": "f10aed2f66ac0150fa7fd9922922beb11da314330f370f12ee08e7f9488b2456",
-        "version": "3.4.1"
+        "size": 4309400,
+        "sha256": "3a945b9bf0c06ed6ccad1340a30bedb8c66079850d66fe059e010dc5b023d057",
+        "version": "3.4.2"
       }
     },
     {
@@ -761,8 +761,8 @@
       }
     },
     {
-      "payloadId": "dm1q-S911U1UES6DYI3-ksun341",
-      "displayName": "Galaxy S23 (base) | Kernel 5.15.153 | tracefs/MCAST route | KernelSU-Next 3.4.1 (test)",
+      "payloadId": "dm1q-S911U1UES6DYI3-ksun342",
+      "displayName": "Galaxy S23 (base) | Kernel 5.15.153 | tracefs/MCAST route | KernelSU-Next 3.4.2 (test)",
       "models": ["SM-S911U1"],
       "kernelVersions": ["5.15.153"],
       "flavor": "kernelsu-next",
@@ -772,9 +772,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-dm1q-S911U1UES6DYI3-kdp",
-        "size": 4271360,
-        "sha256": "c35536c818013daa0bf4c02355ea66ddeb4f7db26b7204eb9d75d797e7f18569",
-        "version": "3.4.1"
+        "size": 4304792,
+        "sha256": "642f9e32e0273d9fc17bb3976b9747b002ab21ff5da62be80ab2e08a960956a4",
+        "version": "3.4.2"
       }
     },
     {
@@ -813,8 +813,8 @@
       }
     },
     {
-      "payloadId": "r12s-S721BXXSCDZF3-ksun341",
-      "displayName": "Galaxy S24 FE | Kernel 6.1.157 | KernelSU-Next 3.4.1 (test)",
+      "payloadId": "r12s-S721BXXSCDZF3-ksun342",
+      "displayName": "Galaxy S24 FE | Kernel 6.1.157 | KernelSU-Next 3.4.2 (test)",
       "models": ["SM-S721B"],
       "kernelVersions": ["6.1.157"],
       "flavor": "kernelsu-next",
@@ -825,9 +825,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-r12s-S721BXXSCDZF3-kdp",
-        "size": 4274560,
-        "sha256": "8a4914727b4857c461ed025e68e1aa797e1300a2a1180d2e36612e2e4dee12e8",
-        "version": "3.4.1"
+        "size": 4309400,
+        "sha256": "39240e3083644ff0db5d67fe140e9e201244c75f2e6579723b871071dfda6844",
+        "version": "3.4.2"
       }
     },
     {
@@ -874,8 +874,8 @@
       }
     },
     {
-      "payloadId": "gts9-X710XXS6EZF1-ksun341",
-      "displayName": "Galaxy Tab S9 SM-X710 | Kernel 5.15.189 (X710XXS6EZF1) | KernelSU-Next 3.4.1 (test)",
+      "payloadId": "gts9-X710XXS6EZF1-ksun342",
+      "displayName": "Galaxy Tab S9 SM-X710 | Kernel 5.15.189 (X710XXS6EZF1) | KernelSU-Next 3.4.2 (test)",
       "models": [
         "SM-X710"
       ],
@@ -890,9 +890,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-gts9-X710XXS6EZF1-kdp",
-        "size": 4271360,
-        "sha256": "9c4908aa6d010df0cf1330be8964923e1c9e1c76be6e9a12febee36b3383e495",
-        "version": "3.4.1"
+        "size": 4304792,
+        "sha256": "99b9f67b0802e533b5e12b199ef372d699f05ad5aa873be1a8598d6cabf17175",
+        "version": "3.4.2"
       }
     },
     {
@@ -913,8 +913,8 @@
       }
     },
     {
-      "payloadId": "e3q-S9280ZCS6DZF2-ksun341",
-      "displayName": "Galaxy S24 Ultra China | Kernel 6.1.145 (S9280ZCS6DZF2) | KernelSU-Next 3.4.1 (test)",
+      "payloadId": "e3q-S9280ZCS6DZF2-ksun342",
+      "displayName": "Galaxy S24 Ultra China | Kernel 6.1.145 (S9280ZCS6DZF2) | KernelSU-Next 3.4.2 (test)",
       "models": ["SM-S9280"],
       "kernelVersions": ["6.1.145"],
       "flavor": "kernelsu-next",
@@ -925,9 +925,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-e3q-S9280ZCS6DZF2-kdp",
-        "size": 4274688,
-        "sha256": "5c36cc1308b59b013b4a103ecccad8687a06c44507ae3490837b045358693a6c",
-        "version": "3.4.1"
+        "size": 4309400,
+        "sha256": "883655c133953a03af81b4865308ba1872aacda075c4025c1275710cf3507a20",
+        "version": "3.4.2"
       }
     },
     {
@@ -965,8 +965,8 @@
       }
     },
     {
-      "payloadId": "pa3q-S938USQSCCZF9-ksun341",
-      "displayName": "Galaxy S25 Ultra | KernelSU-Next 3.4.1 (test)",
+      "payloadId": "pa3q-S938USQSCCZF9-ksun342",
+      "displayName": "Galaxy S25 Ultra | KernelSU-Next 3.4.2 (test)",
       "models": ["SM-S938U1"],
       "kernelVersions": ["6.6.98"],
       "flavor": "kernelsu-next",
@@ -976,9 +976,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-pa3q-S938USQSCCZF9-kdp",
-        "size": 4253440,
-        "sha256": "66e8361593e01d2d57bb249ed054053b1706fe6a4edaa7351de99c10728cf47c",
-        "version": "3.4.1"
+        "size": 4283544,
+        "sha256": "17190d5ddbf9fdfd0a6658c737c4f5edfa4c587eeb04c2fadb4abd617e5b1b43",
+        "version": "3.4.2"
       }
     },
     {
@@ -1032,8 +1032,8 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-pa3q-S938U1UEUDDZJB-kdp",
-        "size": 4279896,
-        "sha256": "92d0359f0f49945ee1dd19bba95e6bc9f3e36fc717b3b90f0c4199376885a8d9",
+        "size": 4283544,
+        "sha256": "cfb6c9c68717a34816d237a69c87dacb8708bb8fd14ab4ca11d49a09c0a404b5",
         "version": "3.4.2"
       }
     },
@@ -1086,7 +1086,7 @@
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-pa3q-S938U1UESEDZK6-kdp",
         "size": 4283544,
-        "sha256": "26f964691306a2a3b2a4801e2d04f12276afea3aa77c9e66e8be942bad0c8c05",
+        "sha256": "d0067ae24511ab1e9b505f3e0805b274c6e78d9cf0446cfbc526b3bc9408fcb9",
         "version": "3.4.2"
       }
     },
@@ -1139,7 +1139,7 @@
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-pa2q-S936BXXSEDZL1-kdp",
         "size": 4283544,
-        "sha256": "40e6b01545c2015ce0caa9fb4c3656b93beff2166c4434571fb49dfb630709c8",
+        "sha256": "b47109e72f1ee73c6d1c95e74553e627c57aa39b1e29dc62e47ecd84964163a9",
         "version": "3.4.2"
       }
     },
@@ -1192,7 +1192,7 @@
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-pa3q-S938BXXSEDZL1-kdp",
         "size": 4283544,
-        "sha256": "217dabcb9e2aef1866c98bfee4e1d2a37c9687ea339f8111545b895ff39a1478",
+        "sha256": "dc3589e2d80b912183a9f5586ac9467efbb00dce8eab7aa41bada5e376fdca63",
         "version": "3.4.2"
       }
     },
