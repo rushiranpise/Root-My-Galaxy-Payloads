@@ -1301,6 +1301,24 @@
         "sha256": "9b8f6942c6e73cae5fc27a05fcf52e6681824b33e4decad28cad9036a9345ecc",
         "version": "4.2.0-rc3"
       }
+    },
+    {
+      "payloadId": "pa3q-S938U1UESEDZL3-cve-2026-98260-ksun",
+      "displayName": "Galaxy S25 Ultra (US) | S938U1UESEDZL3 | CVE-2026-98260 | KernelSU-Next 3.4.2",
+      "models": ["SM-S938U1"],
+      "kernelVersions": ["6.6.127-android15-8-p51d15ae-abogkiS938USQSEDZL3-4k"],
+      "flavor": "kernelsu-next",
+      "exploit": {
+        "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/artifacts/pa3q-S938U1UESEDZL3/cve-2026-98260-app.so",
+        "size": 4448408,
+        "sha256": "e14c3a9f0dd6fff21e8600aac1931d7a64fa0c68ad4c6f17068b7a0ff6847a75"
+      },
+      "kernelsu": {
+        "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-pa3q-S938U1UESEDZL3-kdp",
+        "size": 4283544,
+        "sha256": "2646bac5f41aa293ff7e5fac1df139c40f73e13f7156a15b87a71269d45534c9",
+        "version": "3.4.2"
+      }
     }
   ]
 }
