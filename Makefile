@@ -40,8 +40,6 @@ APP_PRELOAD := $(OUTDIR)/cve-2026-43499-app.so
 APP_RELEASE := $(OUTDIR)/cve-2026-43499-app.release.so
 APP_STABLE := $(OUTDIR)/cve-2026-43499-app.stable.so
 APP_RELEASE_SIZE := 104128
-UAR_ALL :=
-UAR_APP_PRELOAD :=
 
 # Which recipe a published artifact for this target comes from, written down per target.
 #
@@ -157,41 +155,6 @@ $(UHEXEC_BLOB): $(UHEXEC_BIN) | $(OUTDIR)
 	printf '.section .rodata\n.global cve98260_uhexec_start\ncve98260_uhexec_start:\n.incbin "%s"\n.global cve98260_uhexec_end\ncve98260_uhexec_end:\n' "$<" > $@
 endif
 
-ifneq ($(filter pa3q-S938U1UESEDZL3 pa3q-S938BXXSEDZL1 pa3q-S9380ZHSFDZL1 pa2q-S936BXXSEDZL1,$(TARGET)),)
-# CVE-2026-143466 UAR payload: the engine and root helper are embedded in the
-# app preload supervisor, which stages both and waits for the KernelSU module.
-UAR_DIR := src/targets/$(TARGET)/cve143466
-UAR_PWN_SRC := $(UAR_DIR)/uar_143466_lpe.c
-UAR_PWN_BIN := $(OUTDIR)/cve-2026-143466-pwn_stage
-UAR_ROOT_BIN := $(OUTDIR)/cve-2026-143466-root_payload
-UAR_PWN_BLOB := $(OUTDIR)/cve-2026-143466-pwn-blob.S
-UAR_ROOT_BLOB := $(OUTDIR)/cve-2026-143466-root-blob.S
-UAR_APP_PRELOAD := $(OUTDIR)/cve-2026-143466-app.so
-UAR_PRELOAD_SRCS := \
-  $(UAR_DIR)/payload.c \
-  $(UAR_PWN_BLOB) \
-  $(UAR_ROOT_BLOB)
-UAR_ALL := $(UAR_APP_PRELOAD)
-
-$(UAR_PWN_BIN): $(UAR_PWN_SRC) $(UAR_DIR)/kernel_params.h | $(OUTDIR)
-	$(TARGET_CC) -O2 -std=gnu11 -static -pthread -fno-stack-protector \
-	  -fno-pic -ffunction-sections -fdata-sections -I$(UAR_DIR) $< -o $@
-
-$(UAR_ROOT_BIN): $(UAR_DIR)/root_payload.c | $(OUTDIR)
-	$(TARGET_CC) -O2 -std=gnu11 -static -ffunction-sections -fdata-sections \
-	  $< -o $@
-
-$(UAR_PWN_BLOB): $(UAR_PWN_BIN) | $(OUTDIR)
-	printf '.section .rodata\n.global cve143466_pwn_start\ncve143466_pwn_start:\n.incbin "%s"\n.global cve143466_pwn_end\ncve143466_pwn_end:\n' "$<" > $@
-
-$(UAR_ROOT_BLOB): $(UAR_ROOT_BIN) | $(OUTDIR)
-	printf '.section .rodata\n.global cve143466_root_start\ncve143466_root_start:\n.incbin "%s"\n.global cve143466_root_end\ncve143466_root_end:\n' "$<" > $@
-
-$(UAR_APP_PRELOAD): $(UAR_PRELOAD_SRCS) $(TARGET_HEADER) src/offset.h src/common.h src/kernelsnitch/*.h | $(OUTDIR)
-	$(TARGET_CC) -DAPP_PAYLOAD=1 -DUAR_TARGET_LABEL='"$(TARGET)"' -fPIC $(COMMON_CFLAGS) $(UAR_PRELOAD_SRCS) \
-	  -shared -pthread -o $@
-endif
-
 COMMON_CFLAGS := \
   -O2 -g0 -Wall -Wextra \
   -Wno-unused-parameter -Wno-sign-compare \
@@ -202,7 +165,7 @@ COMMON_CFLAGS := \
 
 .PHONY: all clean info release stable
 
-all: $(PRELOAD) $(APP_PRELOAD) $(ROOT_HELPER) $(UAR_ALL)
+all: $(PRELOAD) $(APP_PRELOAD) $(ROOT_HELPER)
 
 release: $(APP_RELEASE)
 
@@ -269,8 +232,6 @@ info:
 	@echo "APP_PUBLISH_ARTIFACT=$(APP_PUBLISH_ARTIFACT)"
 	@echo "APP_PUBLISH_SIZE=$(APP_PUBLISH_SIZE)"
 	@echo "APP_FLAVOR_ARTIFACTS=all:$(APP_PRELOAD) release:$(APP_RELEASE) stable:$(APP_STABLE)"
-	@echo "UAR_ALL=$(UAR_ALL)"
-	@echo "UAR_APP_PRELOAD=$(UAR_APP_PRELOAD)"
 	@echo "TARGET_CC=$(TARGET_CC)"
 	@echo "PRELOAD=$(PRELOAD)"
 	@echo "APP_PRELOAD=$(APP_PRELOAD)"

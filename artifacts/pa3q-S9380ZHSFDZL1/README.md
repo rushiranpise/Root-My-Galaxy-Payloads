@@ -20,20 +20,3 @@ The timer binary is the same build as the S938B DZL1 pair: its offsets come
 from the runtime profile, and the S9380 kernel resolves to the same sites
 (`do_timer_create`, `prepare_creds`, `dup_task_struct`), the same BTF layouts,
 and the same text base. Not run on a device.
-
-## CVE-2026-143466 UAR payload
-
-`cve-2026-143466-app.so` is the CVE-2026-143466 (UAR) payload for this build.
-Its Shizuku-only constructor stages the embedded `pwn_stage` engine and
-`root_payload` helper under `/data/local/tmp/uar466`, writes the late-load
-action for the manager package named by `CVE143466_KSU_PACKAGE`, then waits
-for the `kernelsu` module and prints the app's success markers. It uses the
-safe PFN-verified path, not the legacy oops path.
-
-Kernel release: `6.6.127-android15-8-p51d15ae-abogkiS9380ZHSFDZL1-4k`.
-Artifact size: `4379752` bytes.
-SHA-256: `1247a2b3a25aae9e27a964e7460a06bfd7aebda519c20a2e1bce10432ff31599`.
-
-Derived offsets, engine changes and credits are in
-[`../../docs/CVE-2026-143466.md`](../../docs/CVE-2026-143466.md). Not run on a
-device.

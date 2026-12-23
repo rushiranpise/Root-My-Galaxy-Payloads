@@ -15,20 +15,3 @@ pipe read/write -> fake `system_unbound_wq` work -> `call_usermodehelper` ->
 Kernel release: `6.6.127-android15-8-p51d15ae-abogkiS938BXXSEDZL1-4k`.
 Artifact size: `4448408` bytes.
 SHA-256: `9cd1958da90053d5a7acc7f305ddaff49494611d0b020900ee12477537f674e5`.
-
-## CVE-2026-143466 UAR payload
-
-`cve-2026-143466-app.so` is the CVE-2026-143466 (UAR) payload for this build.
-Its Shizuku-only constructor stages the embedded `pwn_stage` engine and
-`root_payload` helper under `/data/local/tmp/uar466`, writes the late-load
-action for the manager package named by `CVE143466_KSU_PACKAGE`, then waits
-for the `kernelsu` module and prints the app's success markers. It uses the
-safe PFN-verified path, not the legacy oops path.
-
-Kernel release: `6.6.127-android15-8-p51d15ae-abogkiS938BXXSEDZL1-4k`.
-Artifact size: `4379752` bytes.
-SHA-256: `a8a656b6a51a00632ebbeeb6afd4a87e61dd4ec8e47ce19176b6c505ea111b0a`.
-
-Derived offsets, engine changes and credits are in
-[`../../docs/CVE-2026-143466.md`](../../docs/CVE-2026-143466.md). Not run on a
-device.

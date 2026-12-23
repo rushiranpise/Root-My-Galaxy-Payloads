@@ -5,7 +5,6 @@ This repository contains the device-specific native side of
 
 - exact firmware profiles and offsets;
 - the app-domain CVE-2026-43499 exploit source and compiled payload;
-- the December S25 CVE-2026-98260 and CVE-2026-143466 payload artifacts;
 - the app bootstrap helper source;
 - the verified KernelSU late-load build artifacts;
 - the support feed consumed by the application.
@@ -39,10 +38,6 @@ Schema version 3 keeps each exploit and KernelSU artifact once. Its flat
 The port is based on the exploit source published at
 <https://github.com/NebuSec/CyberMeowfia/tree/main/IonStack/CVE-2026-43499/exploit>.
 
-The December S25 builds also carry CVE-2026-143466 (UAR) payloads; targets,
-derived values, engine changes and credits are recorded in
-[`docs/CVE-2026-143466.md`](docs/CVE-2026-143466.md).
-
 ## Feed delivery
 
 Root My Galaxy resolves the payload repository's current commit first and
@@ -73,7 +68,6 @@ Outputs:
 build/<profile>/cve-2026-43499
 build/<profile>/cve-2026-43499-app.so
 build/<profile>/cve-2026-43499-root
-build/<profile>/cve-2026-143466-app.so   # the four December S25 UAR targets
 ```
 
 The release app payload is built with:
