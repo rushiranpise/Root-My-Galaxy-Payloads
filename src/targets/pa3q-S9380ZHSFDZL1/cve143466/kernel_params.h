@@ -18,7 +18,7 @@
 #define KP_SOCK_RFREE_JT              0xffffffc080e6f2d4ULL
 #define KP_SOCK_WFREE_JT              0xffffffc080e6efd0ULL
 #define KP_SELINUX_STATE              0xffffffc0825a0810ULL
-#define KP_PERCPU_TCP_FW_ALLOC        0xffffffc08230e990ULL
+#define KP_PERCPU_KDE_REF_COUNT       0xffffffc0822fb094ULL
 #define KP_INIT_TASK                  0xffffffc08234e2c0ULL
 #define KP_PREPARE_CREDS              0xffffffc0800e49a8ULL
 #define KP_CTL_ENTRY                  0xffffffc08235f770ULL

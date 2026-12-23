@@ -23,8 +23,8 @@ for the `kernelsu` module and prints the app's success markers. It uses the
 safe PFN-verified path, not the legacy oops path.
 
 Kernel release: `6.6.127-android15-8-p51d15ae-abogkiS938USQSEDZL3-4k`.
-Artifact size: `4378920` bytes.
-SHA-256: `f012b5c309f8a19a48c20d8596facbf09186dcbaac5c11af53c0c7e2883d0bc8`.
+Artifact size: `4379752` bytes.
+SHA-256: `a2c313f16c96b82c0c1611758ac102af1de955b46386538fc59505bbe05f71ef`.
 
 Derived offsets, engine changes and credits are in
 [`../../docs/CVE-2026-143466.md`](../../docs/CVE-2026-143466.md). Not run on a
