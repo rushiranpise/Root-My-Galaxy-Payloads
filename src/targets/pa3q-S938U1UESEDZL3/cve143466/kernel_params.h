@@ -33,9 +33,11 @@
 #define KP_ANCHOR_MOUNT_LOCK          0xffffffc082339600ULL
 #define KP_ANCHOR_RENAME_LOCK4        0xffffffc082339580ULL
 
-/* KASLR / address-space geometry. */
-#define KP_KASLR_ALIGN                0x200000ULL
-#define KP_KASLR_MAX_SLIDE            0x2000000000ULL
+/* KASLR / address-space geometry.  The arm64 text base is only 64 KiB
+ * aligned, and the runtime slide includes the physical placement modulo
+ * 2 MiB, so it can be sub-2 MiB (for example 0x180000). */
+#define KP_KASLR_ALIGN                0x10000ULL
+#define KP_KASLR_MAX_SLIDE            0x3000000000ULL
 #define KP_DIRECT_MAP_BASE            0xffffff8000000000ULL
 #define KP_PAGE_OFFSET                0xffffff8000000000ULL
 #define KP_BASE_MASK                  0x7fffULL

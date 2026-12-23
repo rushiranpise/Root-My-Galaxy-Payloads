@@ -30,7 +30,7 @@ safe PFN-verified path, not the legacy oops path.
 
 Kernel release: `6.6.127-android15-8-p51d15ae-abogkiS936BXXSEDZL1-4k`.
 Artifact size: `4378904` bytes.
-SHA-256: `e0db728e11f945fa1c19820c700b7a3847bff86decd6585c0229e1dcaf050b03`.
+SHA-256: `ca971683a63705aebcafd46b8e723574036a8c57bd18cc242f03328296f6b3c5`.
 
 Derived offsets, engine changes and credits are in
 [`../../docs/CVE-2026-143466.md`](../../docs/CVE-2026-143466.md). Not run on a
