@@ -1328,7 +1328,7 @@
       "exploit": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/artifacts/pa3q-S938U1UESEDZL3/cve-2026-143466-app.so",
         "size": 4378920,
-        "sha256": "dd41e06cde17e8064545c166f14f13b3a76fbdc1046b7e82bd5b7dba68577585"
+        "sha256": "f012b5c309f8a19a48c20d8596facbf09186dcbaac5c11af53c0c7e2883d0bc8"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-pa3q-S938U1UESEDZL3-kdp",
@@ -1346,7 +1346,7 @@
       "exploit": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/artifacts/pa3q-S938U1UESEDZL3/cve-2026-143466-app.so",
         "size": 4378920,
-        "sha256": "dd41e06cde17e8064545c166f14f13b3a76fbdc1046b7e82bd5b7dba68577585"
+        "sha256": "f012b5c309f8a19a48c20d8596facbf09186dcbaac5c11af53c0c7e2883d0bc8"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-pa3q-S938U1UESEDZL3-kdp",
@@ -1364,7 +1364,7 @@
       "exploit": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/artifacts/pa3q-S938U1UESEDZL3/cve-2026-143466-app.so",
         "size": 4378920,
-        "sha256": "dd41e06cde17e8064545c166f14f13b3a76fbdc1046b7e82bd5b7dba68577585"
+        "sha256": "f012b5c309f8a19a48c20d8596facbf09186dcbaac5c11af53c0c7e2883d0bc8"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-rsksu-pa3q-S938U1UESEDZL3-kdp",
@@ -1381,7 +1381,7 @@
       "exploit": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/artifacts/pa3q-S938BXXSEDZL1/cve-2026-143466-app.so",
         "size": 4378904,
-        "sha256": "47b139410305bf23d4b5c91f92b024e8554cc6c7d2204833b2013868f0856064"
+        "sha256": "05f3376fa686958bb2908325210ada401246b416eed226d111a2201fc110c517"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-pa3q-S938BXXSEDZL1-kdp",
@@ -1399,7 +1399,7 @@
       "exploit": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/artifacts/pa3q-S938BXXSEDZL1/cve-2026-143466-app.so",
         "size": 4378904,
-        "sha256": "47b139410305bf23d4b5c91f92b024e8554cc6c7d2204833b2013868f0856064"
+        "sha256": "05f3376fa686958bb2908325210ada401246b416eed226d111a2201fc110c517"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-pa3q-S938BXXSEDZL1-kdp",
@@ -1417,7 +1417,7 @@
       "exploit": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/artifacts/pa3q-S938BXXSEDZL1/cve-2026-143466-app.so",
         "size": 4378904,
-        "sha256": "47b139410305bf23d4b5c91f92b024e8554cc6c7d2204833b2013868f0856064"
+        "sha256": "05f3376fa686958bb2908325210ada401246b416eed226d111a2201fc110c517"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-rsksu-pa3q-S938BXXSEDZL1-kdp",
@@ -1434,7 +1434,7 @@
       "exploit": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/artifacts/pa3q-S9380ZHSFDZL1/cve-2026-143466-app.so",
         "size": 4378904,
-        "sha256": "a47830ee97554036321848203969bfec693c534d002150f20e19ae43e2b685d0"
+        "sha256": "4487250496383c4a05dfa5b6dd7f48743bdc75b0f501d1825b846e7522d44f73"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-pa3q-S9380ZHSFDZL1-kdp",
@@ -1452,7 +1452,7 @@
       "exploit": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/artifacts/pa3q-S9380ZHSFDZL1/cve-2026-143466-app.so",
         "size": 4378904,
-        "sha256": "a47830ee97554036321848203969bfec693c534d002150f20e19ae43e2b685d0"
+        "sha256": "4487250496383c4a05dfa5b6dd7f48743bdc75b0f501d1825b846e7522d44f73"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-pa3q-S9380ZHSFDZL1-kdp",
@@ -1470,7 +1470,7 @@
       "exploit": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/artifacts/pa3q-S9380ZHSFDZL1/cve-2026-143466-app.so",
         "size": 4378904,
-        "sha256": "a47830ee97554036321848203969bfec693c534d002150f20e19ae43e2b685d0"
+        "sha256": "4487250496383c4a05dfa5b6dd7f48743bdc75b0f501d1825b846e7522d44f73"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-rsksu-pa3q-S9380ZHSFDZL1-kdp",
@@ -1487,7 +1487,7 @@
       "exploit": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/artifacts/pa2q-S936BXXSEDZL1/cve-2026-143466-app.so",
         "size": 4378904,
-        "sha256": "ca971683a63705aebcafd46b8e723574036a8c57bd18cc242f03328296f6b3c5"
+        "sha256": "fc518706328cc9456f8e1c0a8809720e1e2b3e000dd478e470d70226afaa62ff"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-pa2q-S936BXXSEDZL1-kdp",
@@ -1505,7 +1505,7 @@
       "exploit": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/artifacts/pa2q-S936BXXSEDZL1/cve-2026-143466-app.so",
         "size": 4378904,
-        "sha256": "ca971683a63705aebcafd46b8e723574036a8c57bd18cc242f03328296f6b3c5"
+        "sha256": "fc518706328cc9456f8e1c0a8809720e1e2b3e000dd478e470d70226afaa62ff"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-pa2q-S936BXXSEDZL1-kdp",
@@ -1523,7 +1523,7 @@
       "exploit": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/artifacts/pa2q-S936BXXSEDZL1/cve-2026-143466-app.so",
         "size": 4378904,
-        "sha256": "ca971683a63705aebcafd46b8e723574036a8c57bd18cc242f03328296f6b3c5"
+        "sha256": "fc518706328cc9456f8e1c0a8809720e1e2b3e000dd478e470d70226afaa62ff"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-rsksu-pa2q-S936BXXSEDZL1-kdp",
