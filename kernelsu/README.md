@@ -145,26 +145,26 @@ contains the complete source delta from the tagged v3.2.5 tree:
   syscall kprobes without modifying the syscall table;
 - mark nested sucompat calls so a handler invoking the original syscall cannot
   recursively enter the same kprobe;
-- route `selinux_hide`'s four hook slots through the pointer write first and a
+- route `selinux_hide`'s five hook slots through the pointer write first and a
   kprobe second - `sel_handle_status_ops.open`, `write_op[SEL_CONTEXT]`,
-  `write_op[SEL_ACCESS]` and the `selinux_setprocattr` LSM entry all sit in the
-  rodata range handed to RKP at init, so `ksu_patch_text()` is refused there and
-  the feature used to abort with `-ENOSYS`; a kprobe on the handler that slot
-  points at is accepted, so the feature now installs either way, logs the route
-  each slot took, and stops reporting itself enabled after a refused enable;
+  `write_op[SEL_ACCESS]`, `selinux_setprocattr`, and the 3.3.2
+  `selinux_inode_setxattr` LSM entries are all protected on KDP/RKP targets;
+  a kprobe on each original handler is the fallback when `ksu_patch_text()` is
+  refused, and a refused enable no longer reports itself enabled;
 - stage `ksud` at `/data/local/tmp/.ksud-stage`, rename it onto the same
   `/data` filesystem before loading the module, then finish labels/assets after
   the module is active.
 
 ### The `selinux_hide` fallback
 
-`selinux_hide` hides KernelSU's SELinux labels by redirecting four hooks:
+`selinux_hide` hides KernelSU's SELinux labels by redirecting five hooks:
 `sel_handle_status_ops.open` (the fake status page), `write_op[SEL_CONTEXT]`,
-`write_op[SEL_ACCESS]` (the context/access oracles) and the
-`selinux_setprocattr` entry in the LSM table. The stock code writes a new
-function pointer into each slot. On a KDP/RKP target those slots are inside the
-rodata range the hypervisor is told about at init, the write is refused, and
-the feature returns `-ENOSYS` - which the manager shows as `error -38`.
+`write_op[SEL_ACCESS]` (the context/access oracles), `selinux_setprocattr`, and
+`selinux_inode_setxattr` (the SELinux label validation hook added in KernelSU
+3.3.2). The stock code writes a new function pointer into each slot. On a
+KDP/RKP target those slots are inside the rodata range the hypervisor is told
+about at init, the write is refused. Before the 3.3.2 LSM fallback covered
+`selinux_inode_setxattr`, its failure was masked as `-ENOSYS` (`error -38`).
 
 A kprobe reaches the same call site from the other side. Kprobe instruction
 pages are whitelisted with the hypervisor, so `register_kprobe()` is accepted
@@ -186,14 +186,14 @@ fail-open.
 The route each slot takes is in the log, one line per slot:
 
 ```sh
-su -c 'dmesg | grep -E "selinux_hide: (context_write|access_write|setprocattr|sel_open_handle_status):"'
+su -c 'dmesg | grep -E "selinux_hide: (context_write|access_write|setprocattr|inode_setxattr|sel_open_handle_status):"'
 ```
 
 `slot patched` is the stock path, `kprobe route active` is the fallback, and a
-`kprobe err:` line is a slot that could not be diverted at all. `ksud feature
-get selinux_hide` now reports 0 after a refused enable: the flag is set from the
-enable path's result instead of before it, so it no longer reads as enabled
-while every probe is still answered by the stock kernel.
+`kprobe err:` line is a slot that could not be diverted at all. In particular,
+KernelSU 3.3.2 added the `inode_setxattr` hook; it must use the kprobe fallback
+as well on no-patch-text Samsung builds. `ksud feature get selinux_hide`
+reports 0 after a refused enable.
 
 ## 6.1 generalization
 
