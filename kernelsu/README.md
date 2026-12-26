@@ -7,7 +7,7 @@
 | `v3.2.5` (`b0bc817b4e966aa6aa830834eaf6ef765d821d40`) | [`patches/KernelSU-v3.2.5-samsung-kdp-rkp-defex.patch`](patches/KernelSU-v3.2.5-samsung-kdp-rkp-defex.patch) | **The published pairs below.** Device-tested across nine profiles. |
 | `v3.3.0` (`932014a`) | [`patches/KernelSU-v3.3.0-samsung-kdp-rkp-defex.patch`](patches/KernelSU-v3.3.0-samsung-kdp-rkp-defex.patch) | Rebased, compiling in CI, and built for one target: `android15-6.6_kernelsu-pa3q-S938USQSCCZF9-kdp.ko` and `ksud-pa3q-S938USQSCCZF9-kdp` were the 3.3.0 pair published for testing, and 3.3.1 now serves that target. **Not device-confirmed.** See [`../docs/KERNELSU-3.3.0-UPGRADE.md`](../docs/KERNELSU-3.3.0-UPGRADE.md) before using it — it records the five conflicts and how each was resolved, the `Kernel-SU` → `KernelSU2` dependency migration this upgrade now requires, and what is still owed. |
 | `v3.3.1` (`0c0fdb96`) | [`patches/KernelSU-v3.3.1-samsung-kdp-rkp-defex.patch`](patches/KernelSU-v3.3.1-samsung-kdp-rkp-defex.patch) | The v3.3.0 delta carried forward onto v3.3.1, which moved most of the files it touches, so this one went through `tools/rebase_patch.py` rather than an apply: two regions were the two sides' additions and one was a decision - `late_load.rs` now imports `time::Instant`, and this delta drops the manager-restart step that was `process::Command`'s only use. Compiled for all four KMIs by `ksu-build.yml`, and its **generic daemon is published** as `ksud-generic-kdp`, which is this feed's `kernelsu` entry at `3.3.1` - the daemon `support/kernelsu-generic.json` offers the DirtyFrag chain. Pairs are published for every feed target at this version, and it is **not device-confirmed.** |
-| `v3.3.2` (upstream `fdd2012b`) | [`patches/KernelSU-v3.3.2-samsung-kdp-rkp-defex.patch`](patches/KernelSU-v3.3.2-samsung-kdp-rkp-defex.patch) | Rebased from v3.3.1 onto upstream v3.3.2. The patch applies strictly to a fresh v3.3.2 checkout; the Android 15 6.6 no-patch-text module compiles in the DDK. CI rebuilt and published 23 target pairs, including all six KernelSU entries for the CVE-2026-98260 S25 payloads. Not device-confirmed. |
+| `v3.3.2` (upstream `fdd2012b`) | [`patches/KernelSU-v3.3.2-samsung-kdp-rkp-defex.patch`](patches/KernelSU-v3.3.2-samsung-kdp-rkp-defex.patch) | Rebased from v3.3.1 onto upstream v3.3.2. The patch applies strictly to a fresh v3.3.2 checkout; the Android 15 6.6 no-patch-text module compiles in the DDK. CI rebuilt and published 23 target pairs, including all six KernelSU entries for the CVE-2026-98260 S25 payloads. The reported Samsung test loaded the rebuilt payload and Hide SELinux Modification worked; this confirms that test, not every target pair. |
 | `v3.3.0` (`3b18216f`), KernelSU-Next | [`patches/KernelSU-Next-v3.3.0-samsung-kdp-rkp-defex.patch`](patches/KernelSU-Next-v3.3.0-samsung-kdp-rkp-defex.patch) | Rebased and built for one target: `android15-6.6_kernelsu-next-pa3q-S938USQSCCZF9-kdp.ko` and `ksud-next-pa3q-S938USQSCCZF9-kdp`, the pair the feed serves as `pa3q-S938USQSCCZF9-ksun330`. **Not device-confirmed.** |
 | `v3.4.0` (`1a879d6a`), KernelSU-Next | [`patches/KernelSU-Next-v3.4.0-samsung-kdp-rkp-defex.patch`](patches/KernelSU-Next-v3.4.0-samsung-kdp-rkp-defex.patch) | Rebased and verified against the tag; **not compiled, nothing published.** See [`../docs/KERNELSU-NEXT-3.4.0-UPGRADE.md`](../docs/KERNELSU-NEXT-3.4.0-UPGRADE.md) — the three conflicts and their resolutions, the version that is derived from the tag rather than set by hand, and the readings a device run has to produce. |
 | `v3.4.2` (`4c706b59`), KernelSU-Next | [`patches/KernelSU-Next-v3.4.2-samsung-kdp-rkp-defex.patch`](patches/KernelSU-Next-v3.4.2-samsung-kdp-rkp-defex.patch) | Carried onto v3.4.2 by the merge, with nothing to decide: upstream moved five of the files the delta touches, and every file's delta was checked line for line against the v3.4.1 patch. Compiled for all four KMIs by `ksu-build.yml`; its **generic daemon is published** as `ksud-next-generic-kdp` at `3.4.2`, and the fused hiding build as `ksud-next-generic-susfs-android15-6.6` at `3.4.2` - the two rows the DirtyFrag chain offers for this flavour. v3.4.2 also vendors its own `kernel/susfs/` tree, which the KernelSU module does not build; the `ksu-susfs.yml` merge now empties that directory before copying the pin in, because the tag's own `patch_memory.c` stayed behind otherwise and the link found `phys_from_virt` and `ksu_patch_text` twice. Pairs are published for every feed target at this version, and it is **not device-confirmed.** |
@@ -145,19 +145,21 @@ contains the complete source delta from the tagged v3.2.5 tree:
   syscall kprobes without modifying the syscall table;
 - mark nested sucompat calls so a handler invoking the original syscall cannot
   recursively enter the same kprobe;
-- route `selinux_hide`'s five hook slots through the pointer write first and a
-  kprobe second - `sel_handle_status_ops.open`, `write_op[SEL_CONTEXT]`,
-  `write_op[SEL_ACCESS]`, `selinux_setprocattr`, and the 3.3.2
-  `selinux_inode_setxattr` LSM entries are all protected on KDP/RKP targets;
-  a kprobe on each original handler is the fallback when `ksu_patch_text()` is
-  refused, and a refused enable no longer reports itself enabled;
+- in v3.2.5, route the four `selinux_hide` hook slots through the pointer write
+  first and a kprobe second; in v3.3.2, route five slots, preserving the four
+  from v3.2.5 and adding `selinux_inode_setxattr`;
+  The v3.3.2 slots are `sel_handle_status_ops.open`, `write_op[SEL_CONTEXT]`,
+  `write_op[SEL_ACCESS]`, `selinux_setprocattr`, and `selinux_inode_setxattr`;
+  all are protected on KDP/RKP targets, so a kprobe on each original handler is
+  the fallback when `ksu_patch_text()` or the LSM slot patch is refused;
 - stage `ksud` at `/data/local/tmp/.ksud-stage`, rename it onto the same
   `/data` filesystem before loading the module, then finish labels/assets after
   the module is active.
 
 ### The `selinux_hide` fallback
 
-`selinux_hide` hides KernelSU's SELinux labels by redirecting five hooks:
+The v3.2.5 patch hides KernelSU's SELinux labels through four hooks. The
+v3.3.2 patch preserves those four and redirects five hooks overall:
 `sel_handle_status_ops.open` (the fake status page), `write_op[SEL_CONTEXT]`,
 `write_op[SEL_ACCESS]` (the context/access oracles), `selinux_setprocattr`, and
 `selinux_inode_setxattr` (the SELinux label validation hook added in KernelSU
