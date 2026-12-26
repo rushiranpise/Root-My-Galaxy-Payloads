@@ -4,7 +4,7 @@ index 67075a04..60d4189d 100644
 +++ b/kernel/Kbuild
 @@ -1,5 +1,8 @@
  kernelsu-objs := core/init.o
-
+ 
 +kernelsu-objs += compat/samsung_kdp.o
 +kernelsu-objs += compat/samsung_defex.o
 +
@@ -28,19 +28,19 @@ index 67075a04..60d4189d 100644
 +ccflags-y += -DCONFIG_KSU_SAMSUNG_NO_PATCH_TEXT=1
 +endif
  endif
-
+ 
  ccflags-y += -I$(srctree)/security/selinux -I$(srctree)/security/selinux/include
 +ccflags-y += -I$(objtree)/security/selinux -I$(objtree)/security/selinux/include
  ccflags-y += -I$(objtree)/security/selinux -include $(srctree)/include/uapi/asm-generic/errno.h
-
+ 
  ifneq ($(KBUILD_EXTMOD),)
 @@ -91,7 +107,7 @@ KSU_KERNEL_DIR := $(src)
  endif
  endif
-
+ 
 -ccflags-y += -I$(KSU_KERNEL_DIR) -I$(KSU_KERNEL_DIR)/include
 +ccflags-y += -I$(KSU_KERNEL_DIR) -I$(KSU_KERNEL_DIR)/include -I$(KSU_KERNEL_DIR)/..
-
+ 
  # preinit runner: a static nolibc binary embedded into kernelsu, see preinit/.
  # It is built against the installed UAPI headers of the target kernel
 @@ -172,7 +188,9 @@ ccflags-y += -DKSU_VERSION=$(KSU_VERSION)
@@ -52,7 +52,7 @@ index 67075a04..60d4189d 100644
 +$(info -- KernelSU fallback version: $(KSU_VERSION))
 +ccflags-y += -DKSU_VERSION=$(KSU_VERSION)
  endif
-
+ 
  KSU_NEW_DCACHE_FLUSH := $(shell grep -q __flush_dcache_area $(srctree)/arch/arm64/include/asm/cacheflush.h ; echo $$?)
 diff --git a/kernel/compat/samsung_defex.c b/kernel/compat/samsung_defex.c
 new file mode 100644
@@ -420,7 +420,7 @@ index 7c4daa98..567df559 100644
 +++ b/kernel/core/init.c
 @@ -8,6 +8,7 @@
  #include <linux/moduleparam.h>
-
+ 
  #include "policy/allowlist.h"
 +#include "ksu_samsung_kdp.h"
  #include "policy/app_profile.h"
@@ -433,11 +433,11 @@ index 7c4daa98..567df559 100644
 +#include "compat/samsung_defex.h"
 +#include "ksu_samsung_kdp.h"
  #include "preinit/preinit.h"
-
+ 
  #if defined(__x86_64__) && !defined(CONFIG_KSU_X86_PATCH_SYSCALL_DISPATCHER)
 @@ -97,6 +100,7 @@ int __init kernelsu_init(void)
      int ret;
-
+ 
      pr_info("welcome to KernelSU version " __stringify(KERNEL_SU_VERSION) ", package name " KSU_PACKAGE_NAME "\n");
 +
  #if defined(__x86_64__) && !defined(CONFIG_KSU_X86_PATCH_SYSCALL_DISPATCHER)
@@ -446,7 +446,7 @@ index 7c4daa98..567df559 100644
 @@ -132,19 +136,35 @@ int __init kernelsu_init(void)
          pr_alert("shell is allowed at init!");
      }
-
+ 
 +#ifdef CONFIG_KSU_SAMSUNG_KDP
 +    pr_info("Samsung KDP credential reference handling enabled\n");
 +#endif
@@ -462,7 +462,7 @@ index 7c4daa98..567df559 100644
 +        ksu_samsung_kdp_exit();
          return -ENOSYS;
      }
-
+ 
 -    pr_info("initializing symbol resolver\n");
 -    ksu_init_symbol_resolver();
 -
@@ -482,20 +482,20 @@ index 7c4daa98..567df559 100644
 +        ksu_samsung_kdp_exit();
          return ret;
      }
-
+ 
 @@ -247,7 +267,9 @@ void __exit kernelsu_exit(void)
      ksu_feature_exit();
      ksu_module_blacklist_exit();
-
+ 
 -    put_cred(ksu_cred);
 +    ksu_samsung_defex_exit();
 +    ksu_put_cred(ksu_cred);
 +    ksu_samsung_kdp_exit();
  }
-
+ 
  #if NEED_OWN_STACKPROTECTOR
 diff --git a/kernel/feature/selinux_hide.c b/kernel/feature/selinux_hide.c
-index 9d4dd6ff..7aff0b41 100644
+index 9d4dd6ff..b168847a 100644
 --- a/kernel/feature/selinux_hide.c
 +++ b/kernel/feature/selinux_hide.c
 @@ -21,6 +21,8 @@
@@ -508,27 +508,27 @@ index 9d4dd6ff..7aff0b41 100644
  #include <security.h>
  #include <ss/context.h>
 @@ -206,6 +208,7 @@ out:
-
+ 
  static int my_setprocattr(const char *name, void *value, size_t size);
  struct ksu_lsm_hook selinux_setprocattr_hook = KSU_LSM_HOOK_INIT(setprocattr, "selinux_setprocattr", my_setprocattr, 0);
 +static void *orig_selinux_setprocattr;
-
+ 
  /*
   * get the security ID of a set of credentials
 @@ -333,6 +336,9 @@ call_orig:
  }
-
+ 
  static int (*inode_doinit_with_dentry_fn)(struct inode *inode, struct dentry *dentry);
 +static bool sel_hide_guard_enter(void);
 +static void sel_hide_guard_exit(void);
 +static int sel_hide_register_probe(struct kprobe *kp, void *target);
  static struct ksu_lsm_hook selinux_inode_setxattr_hook;
  typedef typeof(((union security_list_options *)0)->inode_setxattr) inode_setxattr_fn;
-
+ 
 @@ -437,6 +443,63 @@ call_orig:
  static struct ksu_lsm_hook selinux_inode_setxattr_hook =
      KSU_LSM_HOOK_INIT(inode_setxattr, "selinux_inode_setxattr", my_inode_setxattr, 0);
-
+ 
 +#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 3, 0)
 +static int __nocfi sel_hide_inode_setxattr_tramp(struct mnt_idmap *idmap, struct dentry *dentry, const char *name,
 +                                                 const void *value, size_t size, int flags)
@@ -592,7 +592,7 @@ index 9d4dd6ff..7aff0b41 100644
 @@ -524,7 +587,214 @@ static int my_sel_open_handle_status(struct inode *inode, struct file *filp)
      return ret;
  }
-
+ 
 -static void hook_selinux_status_open();
 +/*
 + * The pointer writes below are what a stock KernelSU does here, and on this
@@ -815,11 +815,11 @@ index 9d4dd6ff..7aff0b41 100644
 +        pr_err("selinux_hide: init: status hook err: %d\n", ret);
 +        return ret;
 +    }
-
+ 
      security_dump_masked_av_fn = find_kernel_symbol_exact("security_dump_masked_av");
      if (!security_dump_masked_av_fn) {
 @@ -570,33 +844,31 @@ static int ksu_selinux_hide_enable()
-
+ 
      context_write = &selinux_write_op[SEL_CONTEXT];
      pr_info("selinux_hide: context_write: 0x%lx [%pSb]\n", (unsigned long)*context_write, *context_write);
 -    write_op_fn my = my_write_context;
@@ -834,7 +834,7 @@ index 9d4dd6ff..7aff0b41 100644
 +        orig_context_write = NULL;
          goto unhook;
      }
-
+ 
      access_write = &selinux_write_op[SEL_ACCESS];
      pr_info("selinux_hide: access_write: 0x%lx [%pSb]\n", (unsigned long)*access_write, *access_write);
 -    my = my_write_access;
@@ -847,29 +847,29 @@ index 9d4dd6ff..7aff0b41 100644
 +        orig_access_write = NULL;
          goto unhook;
      }
-
+ 
 -    ret = ksu_lsm_hook(&selinux_setprocattr_hook);
 +    ret = sel_hide_route_setprocattr();
      if (ret) {
 -        pr_err("selinux_hide: init: selinux_setprocattr_hook err: %d\n", ret);
          goto unhook;
      }
-
+ 
 -    ret = ksu_lsm_hook(&selinux_inode_setxattr_hook);
 +    ret = sel_hide_route_inode_setxattr();
      if (ret) {
          pr_err("selinux_hide: init: selinux_inode_setxattr_hook err: %d\n", ret);
          goto unhook;
-@@ -605,15 +877,25 @@ static int ksu_selinux_hide_enable()
+@@ -605,15 +877,24 @@ static int ksu_selinux_hide_enable()
      return 0;
-
+ 
  unhook:
 +    pr_err("selinux_hide: enable failed: %d\n", ret);
      ksu_selinux_hide_unhook();
 -    return -ENOSYS;
 +    return ret;
  }
-
+ 
  static void ksu_selinux_hide_unhook()
  {
      int ret;
@@ -884,12 +884,11 @@ index 9d4dd6ff..7aff0b41 100644
 +    if (sel_hide_context_write_kprobe.addr) {
 +        unregister_kprobe(&sel_hide_context_write_kprobe);
 +        sel_hide_context_write_kprobe.addr = NULL;
-+        orig_context_write = NULL;
-+    } else if (orig_context_write) {
++    } else if (orig_context_write && context_write && READ_ONCE(*context_write) == my_write_context) {
          ret =
              ksu_patch_text(context_write, &orig_context_write, sizeof(orig_context_write), KSU_PATCH_TEXT_FLUSH_DCACHE);
          orig_context_write = NULL;
-@@ -621,14 +903,22 @@ static void ksu_selinux_hide_unhook()
+@@ -621,14 +902,21 @@ static void ksu_selinux_hide_unhook()
              pr_err("selinux_hide: exit: patch_text context_write err: %d\n", ret);
          }
      }
@@ -897,8 +896,7 @@ index 9d4dd6ff..7aff0b41 100644
 +    if (sel_hide_access_write_kprobe.addr) {
 +        unregister_kprobe(&sel_hide_access_write_kprobe);
 +        sel_hide_access_write_kprobe.addr = NULL;
-+        orig_access_write = NULL;
-+    } else if (orig_access_write) {
++    } else if (orig_access_write && access_write && READ_ONCE(*access_write) == my_write_access) {
          ret = ksu_patch_text(access_write, &orig_access_write, sizeof(orig_access_write), KSU_PATCH_TEXT_FLUSH_DCACHE);
          orig_access_write = NULL;
          if (ret) {
@@ -909,12 +907,12 @@ index 9d4dd6ff..7aff0b41 100644
 +    if (sel_hide_status_open_kprobe.addr) {
 +        unregister_kprobe(&sel_hide_status_open_kprobe);
 +        sel_hide_status_open_kprobe.addr = NULL;
-+        orig_sel_open_handle_status = NULL;
-+    } else if (sel_open_handle_status_slot && orig_sel_open_handle_status) {
++    } else if (sel_open_handle_status_slot && orig_sel_open_handle_status &&
++               READ_ONCE(*sel_open_handle_status_slot) == my_sel_open_handle_status) {
          ret = ksu_patch_text(sel_open_handle_status_slot, &orig_sel_open_handle_status,
                               sizeof(orig_sel_open_handle_status), KSU_PATCH_TEXT_FLUSH_DCACHE);
          orig_sel_open_handle_status = NULL;
-@@ -636,7 +926,14 @@ static void ksu_selinux_hide_unhook()
+@@ -636,7 +924,12 @@ static void ksu_selinux_hide_unhook()
              pr_err("selinux_hide: exit: patch_text sel_open_handle_status err: %d\n", ret);
          }
      }
@@ -922,15 +920,13 @@ index 9d4dd6ff..7aff0b41 100644
 +    if (sel_hide_setprocattr_kprobe.addr) {
 +        unregister_kprobe(&sel_hide_setprocattr_kprobe);
 +        sel_hide_setprocattr_kprobe.addr = NULL;
-+        orig_selinux_setprocattr = NULL;
-+        selinux_setprocattr_hook.original = NULL;
 +    } else {
 +        ksu_lsm_unhook(&selinux_setprocattr_hook);
 +    }
  }
-
+ 
  static void ksu_selinux_hide_disable()
-@@ -657,7 +954,6 @@ static int selinux_hide_feature_set(u64 value)
+@@ -657,7 +950,6 @@ static int selinux_hide_feature_set(u64 value)
      int ret = 0;
      pr_info("selinux_hide: set to %d\n", enable);
      mutex_lock(&selinux_hide_mutex);
@@ -938,7 +934,7 @@ index 9d4dd6ff..7aff0b41 100644
      if (enable) {
          if (!ksu_selinux_hide_running) {
              ret = ksu_selinux_hide_enable();
-@@ -671,6 +967,10 @@ static int selinux_hide_feature_set(u64 value)
+@@ -671,6 +963,10 @@ static int selinux_hide_feature_set(u64 value)
              ksu_selinux_hide_running = false;
          }
      }
@@ -949,15 +945,18 @@ index 9d4dd6ff..7aff0b41 100644
      mutex_unlock(&selinux_hide_mutex);
      return ret;
  }
-@@ -701,26 +1001,32 @@ void ksu_selinux_hide_handle_post_fs_data()
+@@ -701,26 +997,34 @@ void ksu_selinux_hide_handle_post_fs_data()
      }
  }
-
+ 
 -static void hook_selinux_status_open()
 +static int hook_selinux_status_open()
  {
-     if (orig_sel_open_handle_status)
+-    if (orig_sel_open_handle_status)
 -        return;
++    if (sel_hide_status_open_kprobe.addr ||
++        (sel_open_handle_status_slot && orig_sel_open_handle_status &&
++         READ_ONCE(*sel_open_handle_status_slot) == my_sel_open_handle_status))
 +        return 0;
      if (!sel_open_handle_status_slot) {
          struct file_operations *ops = find_kernel_symbol_exact("sel_handle_status_ops");
@@ -986,9 +985,9 @@ index 9d4dd6ff..7aff0b41 100644
      }
 +    return 0;
  }
-
+ 
  void __init ksu_selinux_hide_init()
-@@ -733,7 +1039,9 @@ void __init ksu_selinux_hide_init()
+@@ -733,7 +1037,9 @@ void __init ksu_selinux_hide_init()
      } else {
          static_key_enable(&fake_status_initialize_key.key);
      }
@@ -997,8 +996,17 @@ index 9d4dd6ff..7aff0b41 100644
 +        pr_err("selinux_hide: initial status hook setup failed; explicit enable will retry\n");
 +    }
  }
-
+ 
  void __exit ksu_selinux_hide_exit()
+@@ -743,6 +1049,8 @@ void __exit ksu_selinux_hide_exit()
+         ksu_selinux_hide_disable();
+         ksu_selinux_hide_running = false;
+     }
++    ksu_selinux_hide_unhook();
++    ksu_selinux_hide_enabled = false;
+     mutex_unlock(&selinux_hide_mutex);
+     ksu_unregister_feature_handler(KSU_FEATURE_SELINUX_HIDE);
+     mutex_lock(&selinux_state.status_lock);
 diff --git a/kernel/feature/sucompat.c b/kernel/feature/sucompat.c
 index 003f86b6..f0acd500 100644
 --- a/kernel/feature/sucompat.c
@@ -1006,7 +1014,7 @@ index 003f86b6..f0acd500 100644
 @@ -267,7 +267,7 @@ void __init ksu_sucompat_init()
      }
  }
-
+ 
 -void __exit ksu_sucompat_exit()
 +void ksu_sucompat_exit()
  {
@@ -1017,7 +1025,7 @@ index fdbb5dea..b489a975 100644
 --- a/kernel/hook/arm64/patch_memory.c
 +++ b/kernel/hook/arm64/patch_memory.c
 @@ -176,7 +176,11 @@ static int ksu_patch_text_cb(void *arg)
-
+ 
  int ksu_patch_text(void *dst, void *src, size_t len, int flags)
  {
 -    int ret;
@@ -1032,7 +1040,7 @@ index fdbb5dea..b489a975 100644
 @@ -185,10 +189,8 @@ int ksu_patch_text(void *dst, void *src, size_t len, int flags)
          .flags = flags,
      };
-
+ 
 -    ret = stop_machine(ksu_patch_text_cb, &info, cpu_online_mask);
 -    if (ret)
 -        pr_err("failed to patch kernel address 0x%lx: %d\n", (unsigned long)dst, ret);
@@ -1040,14 +1048,14 @@ index fdbb5dea..b489a975 100644
 +    return stop_machine(ksu_patch_text_cb, &info, cpu_online_mask);
 +#endif
  }
-
+ 
  /*
 diff --git a/kernel/hook/arm64/syscall_hook.c b/kernel/hook/arm64/syscall_hook.c
 index f8d052c3..81e76c32 100644
 --- a/kernel/hook/arm64/syscall_hook.c
 +++ b/kernel/hook/arm64/syscall_hook.c
 @@ -48,13 +48,15 @@ static int patch_syscall_table(int nr, syscall_fn_t fn)
-
+ 
  // Direct syscall table patching: overwrite syscall_table[nr] with fn,
  // save original to *old, and record for restoration at module exit.
 -void ksu_syscall_table_hook(int nr, syscall_fn_t fn, syscall_fn_t *old)
@@ -1063,7 +1071,7 @@ index f8d052c3..81e76c32 100644
 -        return;
 +        return -EINVAL;
      }
-
+ 
      mutex_lock(&hooked_entries_lock);
 @@ -72,19 +74,26 @@ void ksu_syscall_table_hook(int nr, syscall_fn_t fn, syscall_fn_t *old)
              break;
@@ -1082,7 +1090,7 @@ index f8d052c3..81e76c32 100644
 +        mutex_unlock(&hooked_entries_lock);
 +        return -ENOSPC;
      }
-
+ 
 -    patch_syscall_table(nr, fn);
 +    ret = patch_syscall_table(nr, fn);
 +    if (ret) {
@@ -1095,15 +1103,15 @@ index f8d052c3..81e76c32 100644
 +        hooked_entries[hooked_count].orig = orig;
 +        hooked_count++;
 +    }
-
+ 
      mutex_unlock(&hooked_entries_lock);
 +    return 0;
  }
-
+ 
  // Restore syscall_table[nr] to its original value and remove from tracking list.
 @@ -216,7 +225,11 @@ void __init ksu_syscall_hook_init(void)
      }
-
+ 
      ksu_dispatcher_nr = ni_slot;
 -    ksu_syscall_table_hook(ksu_dispatcher_nr, (syscall_fn_t)ksu_syscall_dispatcher, NULL);
 +    if (ksu_syscall_table_hook(ksu_dispatcher_nr, (syscall_fn_t)ksu_syscall_dispatcher, NULL)) {
@@ -1113,7 +1121,7 @@ index f8d052c3..81e76c32 100644
 +    }
      pr_info("dispatcher installed at slot %d\n", ksu_dispatcher_nr);
  }
-
+ 
 diff --git a/kernel/hook/syscall_hook.h b/kernel/hook/syscall_hook.h
 index d4921bf9..5bb036ee 100644
 --- a/kernel/hook/syscall_hook.h
@@ -1124,7 +1132,7 @@ index d4921bf9..5bb036ee 100644
  // a real syscall entry (e.g. ksud hooking __NR_execve/__NR_read/__NR_fstat).
 -void ksu_syscall_table_hook(int nr, syscall_fn_t fn, syscall_fn_t *old);
 +int ksu_syscall_table_hook(int nr, syscall_fn_t fn, syscall_fn_t *old);
-
+ 
  // Restore syscall_table[@nr] to its original value recorded by
  // ksu_syscall_table_hook(), and remove the entry from the tracking list.
 diff --git a/kernel/hook/syscall_hook_manager.c b/kernel/hook/syscall_hook_manager.c
@@ -1137,7 +1145,7 @@ index c11eb9d4..2c235d22 100644
  #include <linux/slab.h>
 +#include <linux/task_work.h>
  #include <trace/events/syscalls.h>
-
+ 
  #include <linux/version.h>
 @@ -22,6 +23,304 @@
  #if defined(__riscv)
@@ -1441,13 +1449,13 @@ index c11eb9d4..2c235d22 100644
 +    ksu_setuid_hook_exit();
 +}
 +#endif
-
+ 
  #ifdef CONFIG_KRETPROBES
-
+ 
 @@ -130,6 +429,19 @@ void __init ksu_syscall_hook_manager_init(void)
      int ret;
      pr_info("hook_manager: ksu_hook_manager_init called\n");
-
+ 
 +    if (ksu_dispatcher_nr < 0) {
 +        pr_warn("hook_manager: dispatcher unavailable; syscall event hooks disabled\n");
 +#if defined(CONFIG_KSU_SAMSUNG_RKP) && defined(CONFIG_KRETPROBES) && defined(__aarch64__)
@@ -1486,12 +1494,12 @@ index 61935e3c..3307e694 100644
 +++ b/kernel/hook/tp_marker.c
 @@ -7,6 +7,8 @@
  #include <linux/sched/task.h>
-
+ 
  #include "policy/allowlist.h"
 +#include "ksu_samsung_kdp.h"
 +#include "klog.h" // IWYU pragma: keep
  #include "selinux/selinux.h"
-
+ 
  // Tracepoint registration count management
 @@ -95,7 +97,7 @@ void ksu_mark_running_process_locked(void)
          } else {
@@ -1542,13 +1550,13 @@ index 10d03262..a474d61f 100644
  #include "hook/tp_marker.h"
 +#include "compat/samsung_defex.h"
 +#include "ksu_samsung_kdp.h"
-
+ 
  #if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 7, 0)
  static struct group_info root_groups = { .usage = REFCOUNT_INIT(2) };
 @@ -202,7 +204,12 @@ int escape_with_root_profile(void)
      setup_groups(profile, cred);
      setup_selinux(profile->selinux_domain, cred);
-
+ 
 -    commit_creds(cred);
 +    ret = ksu_samsung_kdp_commit_creds(cred);
 +    if (ret) {
@@ -1556,16 +1564,16 @@ index 10d03262..a474d61f 100644
 +        goto out_abort_creds;
 +    }
 +    ksu_samsung_defex_sync_current();
-
+ 
      disable_seccomp();
-
+ 
 @@ -235,6 +242,7 @@ void escape_to_root_for_init(void)
-
+ 
      setup_selinux(KERNEL_SU_CONTEXT, cred);
      commit_creds(cred);
 +    ksu_samsung_defex_sync_current();
  }
-
+ 
  void __init ksu_app_profile_init(void)
 diff --git a/kernel/selinux/selinux.c b/kernel/selinux/selinux.c
 index e5dcc4d3..7c6033a0 100644
@@ -1576,7 +1584,7 @@ index e5dcc4d3..7c6033a0 100644
  #include "klog.h" // IWYU pragma: keep
  #include "ksu.h"
 +#include "compat/samsung_defex.h"
-
+ 
  /*
   * Cached SID values for frequently checked contexts.
 @@ -233,4 +234,7 @@ void escape_to_root_for_adb_root(void)
@@ -1597,19 +1605,19 @@ index fda8ccb8..21f1f27a 100644
  use rustix::cstr;
 -use std::{process::Command, time::Instant};
 +use std::time::Instant;
-
+ 
  use crate::module::{ScriptWait, handle_updated_modules, prune_modules};
  use crate::{assets, defs, init_event, metamodule, restorecon, utils};
 @@ -35,11 +35,14 @@ fn dump_process_info(label: &str) {
      );
  }
-
+ 
 -pub fn run(package_name: &String, kmi: Option<String>, allow_shell: bool) -> Result<()> {
 -    utils::daemonize(false)?;
 +pub fn run(_package_name: &String, kmi: Option<String>, allow_shell: bool) -> Result<()> {
      info!("late-load command triggered!");
      dump_process_info("late-load start");
-
+ 
 +    // Copy the daemon before loading the module changes this process's
 +    // security context. The remaining install steps require KernelSU policy.
 +    utils::stage_daemon_from("/data/local/tmp/.ksud-stage").context("Failed to stage ksud")?;
@@ -1620,16 +1628,16 @@ index fda8ccb8..21f1f27a 100644
 @@ -82,7 +85,7 @@ pub fn run(package_name: &String, kmi: Option<String>, allow_shell: bool) -> Res
          warn!("clear temp configs failed: {e}");
      }
-
+ 
 -    utils::install(None, None).context("Failed to install ksud")?;
 +    utils::finish_install(None, None).context("Failed to finish ksud installation")?;
-
+ 
      crate::hot_install::clean_trash();
-
+ 
 @@ -137,18 +140,5 @@ pub fn run(package_name: &String, kmi: Option<String>, allow_shell: bool) -> Res
      // 13. Execute boot-completed stage scripts (non-blocking)
      init_event::run_stage("boot-completed", ScriptWait::NoWait);
-
+ 
 -    // 14. Restart Manager so it gets a fresh ksu fd from the newly loaded kernel module
 -    info!("Restarting KernelSU Manager {package_name}...");
 -    let _ = Command::new("am")
@@ -1646,7 +1654,7 @@ index fda8ccb8..21f1f27a 100644
      Ok(())
  }
 diff --git a/userspace/ksud/src/utils.rs b/userspace/ksud/src/utils.rs
-index 39a1800f..a3ea942d 100644
+index 39a1800f..77cd5463 100644
 --- a/userspace/ksud/src/utils.rs
 +++ b/userspace/ksud/src/utils.rs
 @@ -1,6 +1,7 @@
@@ -1658,10 +1666,10 @@ index 39a1800f..a3ea942d 100644
  use rustix::stdio::{dup2_stderr, dup2_stdin, dup2_stdout};
  use std::{
      ffi::{CStr, CString, c_char, c_void},
-@@ -230,15 +231,54 @@ fn link_ksud_to_bin() -> Result<()> {
+@@ -230,15 +231,66 @@ fn link_ksud_to_bin() -> Result<()> {
      Ok(())
  }
-
+ 
 -pub fn install(libadbroot: Option<PathBuf>, data_path: Option<PathBuf>) -> Result<()> {
 +/// Copies this executable to the daemon path, and nothing else.
 +///
@@ -1687,10 +1695,22 @@ index 39a1800f..a3ea942d 100644
 +
 +    let daemon = std::fs::read(&current_exe)
 +        .with_context(|| format!("Failed to read {}", current_exe.display()))?;
-+    std::fs::write(defs::DAEMON_PATH, daemon)
-+        .with_context(|| format!("Failed to write {}", defs::DAEMON_PATH))?;
++    let mut staged = tempfile::NamedTempFile::new_in(defs::ADB_DIR)
++        .with_context(|| format!("Failed to create temporary daemon in {}", defs::ADB_DIR))?;
++    staged
++        .write_all(&daemon)
++        .with_context(|| format!("Failed to write temporary daemon for {}", defs::DAEMON_PATH))?;
 +    #[cfg(unix)]
-+    set_permissions(defs::DAEMON_PATH, Permissions::from_mode(0o755))?;
++    staged
++        .as_file()
++        .set_permissions(Permissions::from_mode(0o755))
++        .with_context(|| format!("Failed to set permissions on temporary daemon for {}", defs::DAEMON_PATH))?;
++    chown(staged.path(), Some(Uid::ROOT), Some(Gid::ROOT))
++        .with_context(|| format!("Failed to set ownership on temporary daemon for {}", defs::DAEMON_PATH))?;
++    staged
++        .persist(defs::DAEMON_PATH)
++        .map_err(|error| error.error)
++        .with_context(|| format!("Failed to atomically replace {}", defs::DAEMON_PATH))?;
 +
 +    Ok(())
 +}
@@ -1721,10 +1741,10 @@ index 39a1800f..a3ea942d 100644
      restorecon::lsetfilecon(defs::DAEMON_PATH, restorecon::KSU_CON)?;
      // install binary assets
      assets::ensure_binaries(false).with_context(|| "Failed to extract assets")?;
-@@ -276,6 +316,12 @@ pub fn install(libadbroot: Option<PathBuf>, data_path: Option<PathBuf>) -> Resul
+@@ -276,6 +328,12 @@ pub fn install(libadbroot: Option<PathBuf>, data_path: Option<PathBuf>) -> Resul
      Ok(())
  }
-
+ 
 +/// The ordinary install: stage the daemon, then everything that needs the module active.
 +pub fn install(libadbroot: Option<PathBuf>, data_path: Option<PathBuf>) -> Result<()> {
 +    stage_daemon()?;
@@ -1734,10 +1754,10 @@ index 39a1800f..a3ea942d 100644
  pub fn uninstall(package_name: &str) -> Result<()> {
      if Path::new(defs::MODULE_DIR).exists() {
          println!("- Uninstall modules..");
-@@ -321,10 +367,6 @@ pub fn daemonize_with<F: FnOnce() -> Result<()>>(use_init_pgrp: bool, configure:
+@@ -321,10 +379,6 @@ pub fn daemonize_with<F: FnOnce() -> Result<()>>(use_init_pgrp: bool, configure:
      Ok(())
  }
-
+ 
 -pub fn daemonize(use_init_pgrp: bool) -> Result<()> {
 -    daemonize_with(use_init_pgrp, || Ok(()))
 -}
