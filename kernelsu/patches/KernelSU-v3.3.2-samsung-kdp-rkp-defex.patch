@@ -589,7 +589,7 @@ index 9d4dd6ff..b168847a 100644
  static int selinux_hide_init_setxattr()
  {
      int ret;
-@@ -524,7 +587,214 @@ static int my_sel_open_handle_status(struct inode *inode, struct file *filp)
+@@ -524,7 +587,216 @@ static int my_sel_open_handle_status(struct inode *inode, struct file *filp)
      return ret;
  }
  
@@ -707,6 +707,8 @@ index 9d4dd6ff..b168847a 100644
 +        return -EINVAL;
 +    }
 +
++    /* unregister_kprobe() leaves KPROBE_FLAG_DISABLED set for a re-registered probe */
++    kp->flags = 0;
 +    kp->addr = (kprobe_opcode_t *)target;
 +    ret = register_kprobe(kp);
 +    if (ret == -EINVAL) {
