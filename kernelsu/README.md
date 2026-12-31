@@ -130,11 +130,12 @@ contains the complete source delta from the tagged v3.2.5 tree:
   installs root credentials - the su escape, the init escape and the adb-root
   escape alike, because a path that skips it leaves DEFEX enforcing against a
   task it still reads as root;
-- limit the DEFEX allow path to the current UID-0 task already in `u:r:ksu:s0`,
+- limit the DEFEX allow path to the current task already in `u:r:ksu:s0`,
+  whatever its UID there in the v3.3.2 patch (the others ask for UID 0 too),
   with the wider class - any UID-0 task outside that domain - allowed as well by
   default, because that is what a working Samsung temp root ships; writing 0 to
   `samsung_defex_broad_root` under
-  `/sys/module/kernelsu/parameters/` narrows it back to upstream's rule without a
+  `/sys/module/kernelsu/parameters/` narrows it back to that domain without a
   rebuild, and the wider path logs pid and comm when it fires;
 - record a syscall-table hook only if the RKP-protected write succeeds;
 - when the dispatcher is unavailable, preserve Manager FD delivery with a
