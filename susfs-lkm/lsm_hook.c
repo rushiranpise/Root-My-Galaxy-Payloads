@@ -115,7 +115,8 @@ struct susfs_slot {
 /*
  * The guard, verbatim in shape from `selinux_hide`: keyed on the calling task, entered before a
  * replacement runs and left before it returns. A nested entry - the replacement's own path work hitting
- * the same probe - finds the entry and is answered by the kernel's own code instead.
+ * the same probe - finds the entry and is answered by the kernel's own code instead. The store uses
+ * GFP_ATOMIC because pre-handlers run with preemption disabled.
  */
 static DEFINE_XARRAY(susfs_probe_guard);
 
@@ -125,7 +126,7 @@ static bool susfs_guard_enter(void)
 
 	if (xa_load(&susfs_probe_guard, (unsigned long)current))
 		return false;
-	old = xa_store(&susfs_probe_guard, (unsigned long)current, current, GFP_KERNEL);
+	old = xa_store(&susfs_probe_guard, (unsigned long)current, current, GFP_ATOMIC);
 	return !IS_ERR(old);
 }
 

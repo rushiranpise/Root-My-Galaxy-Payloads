@@ -183,7 +183,10 @@ the probed address, so it re-enters the same probe; a per-task xarray guard
 lets the nested call fall through. The guard is keyed on the task rather than a
 global latch, so unrelated tasks never block each other, and a task that dies
 inside a replacement leaks one small entry instead of wedging later calls into
-fail-open.
+fail-open. Because the guard runs in the kprobe pre-handler, its XArray store
+uses `GFP_ATOMIC`: the allocator must not sleep while preemption is disabled,
+and an allocation failure leaves the pre-handler to fall through to the stock
+SELinux handler without hiding anything.
 
 The route each slot takes is in the log, one line per slot:
 

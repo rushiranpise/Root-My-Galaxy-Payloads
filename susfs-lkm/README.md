@@ -30,20 +30,22 @@ them can arm on this kernel.
 
 `lsm_hook.c` here keeps upstream's API exactly - `ksu_lsm_hook_init()`, `ksu_lsm_hook_exit()`,
 `ksu_register_lsm_hook()`, `ksu_unregister_lsm_hook()`, and the `KSU_LSM_HOOK_INSERT` declaration
-`sus_path.c` writes - and changes only how a declared hook is installed: a kretprobe on the SELinux
-implementation of that member (`selinux_inode_getattr` and its twelve siblings), whose return it may
-change.
+`sus_path.c` writes - and changes only how a declared hook is installed: a kprobe on the SELinux
+implementation of that member (`selinux_inode_getattr` and its twelve siblings), whose pre-handler runs
+the declared replacement before the kernel implementation. The pre-handler passes through when the
+replacement allows, and diverts to a stub returning the replacement's denial when it does not.
 
 It is faithful to what the insert path could do. Upstream's own contract for those hooks is that the
 replacement runs before every registered LSM, must not call any original, and can only **add a denial**.
-A kretprobe does exactly that: the SELinux implementation runs and its answer stands; only where it
-allowed is the declared replacement called, with the arguments captured on entry, and a non-zero answer
-of its own replaces the 0.
+A kprobe pre-handler does exactly that: the declared replacement runs with the syscall arguments; a zero
+answer falls through to the SELinux implementation, and a non-zero answer replaces it.
 
 This is the same technique this project's KernelSU delta already relies on for Samsung:
 `CONFIG_KSU_SAMSUNG_NO_PATCH_TEXT` makes the text patcher refuse instead of writing,
 `ksu_syscall_table_hook()` returns errors instead of pretending, and the features that need a hook use
 kprobes/kretprobes (`samsung_defex.c` on `task_defex_enforce`, the AVC spoof on `slow_avc_audit`).
+The SUSFS LSM hook's per-task recursion guard stores with `GFP_ATOMIC`, since kprobe pre-handlers run
+with preemption disabled and the allocation must not sleep.
 
 ## What is verified, and what is not
 
