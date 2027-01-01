@@ -90,7 +90,7 @@ index 00000000..a73ac302
 + *
 + *     echo 0 > /sys/module/kernelsu/parameters/samsung_defex_broad_root
 + *
-+ * turns it back into upstream's rule: uid 0 *and* the KernelSU domain.
++ * leaves the KernelSU domain alone, whatever the task's uid there.
 + */
 +static bool samsung_defex_broad_root = true;
 +module_param(samsung_defex_broad_root, bool, 0644);
@@ -101,12 +101,12 @@ index 00000000..a73ac302
 +    struct task_struct *task = (struct task_struct *)regs->regs[0];
 +
 +    (void)probe;
-+    if (task != current || current_uid().val != 0)
++    if (task != current)
 +        return 0;
 +
 +    if (is_ksu_domain()) {
 +        regs->regs[0] = 0;
-+    } else if (samsung_defex_broad_root) {
++    } else if (current_uid().val == 0 && samsung_defex_broad_root) {
 +        /* Says when the switch is doing something, so "the bypass is on" is a
 +         * measurement instead of an assumption. */
 +        regs->regs[0] = 0;
