@@ -862,11 +862,9 @@ jobs:
     needs: [pair-module, pair-ksud]
     if: inputs.publish && inputs.target_release != '' && inputs.target_id != ''
     runs-on: ubuntu-latest
-    # Every pair commits to the same branch, and two of these running at once would race between
-    # pulling and pushing. Nothing is lost by one waiting.
-    concurrency:
-      group: publish-feed
-      cancel-in-progress: false
+    # No shared job-level concurrency group here: GitHub keeps only one pending job per group and
+    # cancels any older waiting job, so a batch dispatch loses publishes. Each job rebases and
+    # retries its push instead; pairs touch separate artifacts and feed entries.
     steps:
       - name: Checkout payloads
         uses: actions/checkout@v7
@@ -953,8 +951,25 @@ jobs:
           git add $files
           git commit -q -m "build(payloads): publish the ${{ env.FLAVOR }} pair for ${{ inputs.target_id }}" \
             -m "Built from ${{ env.KSU_REF }} by the ${{ github.workflow }} workflow."
-          git pull --rebase --autostash
-          git push
+          branch="${GITHUB_REF_NAME}"
+          # Rebase and retry instead of using a shared concurrency group. GitHub allows only one
+          # pending job in a group and cancels the older waiting one, so a batch of target runs
+          # would lose publishes before they start. Each pair touches its own files and feed entry.
+          for attempt in $(seq 1 10); do
+            if ! git pull --rebase --autostash origin "$branch"; then
+              git rebase --abort >/dev/null 2>&1 || true
+              echo "::error::publish commit could not rebase onto origin/$branch"
+              exit 1
+            fi
+            if git push origin "HEAD:refs/heads/$branch"; then
+              echo "Pushed the publish commit on attempt $attempt"
+              exit 0
+            fi
+            echo "Push attempt $attempt lost a race, retrying"
+            sleep $((attempt * 2 + RANDOM % 3))
+          done
+          echo "::error::publish commit was not pushed after 10 attempts"
+          exit 1
 
   # ---------------------------------------------------------------------------------------------
   # The KMI-generic daemon: one per flavour, carrying a module for every KMI the run built.
@@ -1158,12 +1173,8 @@ jobs:
     needs: [module, generic-ksud]
     if: inputs.generic_kmis != '' && inputs.publish
     runs-on: ubuntu-latest
-    # The same group as `publish`, deliberately: two publishes race between pulling and pushing to one
-    # branch, and a generic daemon and a pair landing in the same commit is not a problem worth
-    # avoiding at the cost of two runs conflicting over the same feed. Nothing is lost by one waiting.
-    concurrency:
-      group: publish-feed
-      cancel-in-progress: false
+    # The same retry-and-rebase publish path as `publish`, without a shared concurrency group:
+    # GitHub cancels older waiting jobs in a group, so a batch dispatch must not queue through one.
     steps:
       - name: Checkout payloads
         uses: actions/checkout@v7
@@ -1212,5 +1223,21 @@ jobs:
           git add $files
           git commit -q -m "build(payloads): publish the generic ${{ env.FLAVOR }} daemon" \
             -m "Carries $(python3 -c 'import json,sys; print(", ".join(json.loads(sys.argv[1])))' '${{ env.KMI_SET }}'), built from ${{ env.KSU_REF }} by the ${{ github.workflow }} workflow."
-          git pull --rebase --autostash
-          git push
+          branch="${GITHUB_REF_NAME}"
+          # Rebase and retry instead of using a shared concurrency group, for the same reason as
+          # `publish`: GitHub cancels older waiting jobs in a group during a batch dispatch.
+          for attempt in $(seq 1 10); do
+            if ! git pull --rebase --autostash origin "$branch"; then
+              git rebase --abort >/dev/null 2>&1 || true
+              echo "::error::publish commit could not rebase onto origin/$branch"
+              exit 1
+            fi
+            if git push origin "HEAD:refs/heads/$branch"; then
+              echo "Pushed the publish commit on attempt $attempt"
+              exit 0
+            fi
+            echo "Push attempt $attempt lost a race, retrying"
+            sleep $((attempt * 2 + RANDOM % 3))
+          done
+          echo "::error::publish commit was not pushed after 10 attempts"
+          exit 1
