@@ -607,8 +607,8 @@
       }
     },
     {
-      "payloadId": "a53x-A536EXXSNGZG3-ksun342",
-      "displayName": "Galaxy A53 5G | Kernel 5.10.237 | KernelSU-Next 3.4.2 (test)",
+      "payloadId": "a53x-A536EXXSNGZG3-ksun350",
+      "displayName": "Galaxy A53 5G | Kernel 5.10.237 | KernelSU-Next 3.5.0 (test)",
       "models": ["SM-A536E"],
       "kernelVersions": ["5.10.237"],
       "flavor": "kernelsu-next",
@@ -619,9 +619,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-A536EXXSNGZG3-kdp",
-        "size": 4297072,
-        "sha256": "3de5eed2bee92e7977cd70c7e475a4855aaca9b5dacbf706c9d49bbb784128d8",
-        "version": "3.4.2"
+        "size": 4399472,
+        "sha256": "9999ad78ae58aaa142c14be0071006f43dbe3687b86ff79916e69598e6b947f2",
+        "version": "3.5.0"
       }
     },
     {
