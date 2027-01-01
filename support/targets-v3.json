@@ -874,8 +874,8 @@
       }
     },
     {
-      "payloadId": "gts9-X710XXS6EZF1-ksun342",
-      "displayName": "Galaxy Tab S9 SM-X710 | Kernel 5.15.189 (X710XXS6EZF1) | KernelSU-Next 3.4.2 (test)",
+      "payloadId": "gts9-X710XXS6EZF1-ksun350",
+      "displayName": "Galaxy Tab S9 SM-X710 | Kernel 5.15.189 (X710XXS6EZF1) | KernelSU-Next 3.5.0 (test)",
       "models": [
         "SM-X710"
       ],
@@ -890,9 +890,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-gts9-X710XXS6EZF1-kdp",
-        "size": 4310384,
-        "sha256": "fddf7ffd7c8dbdc25bed32c82527e3354139c28943867626ca6c481973030993",
-        "version": "3.4.2"
+        "size": 4415088,
+        "sha256": "3325a1f1bc911b912761cfbb657a79b137e9a83d1d60082eb5d0515668d6cf1a",
+        "version": "3.5.0"
       }
     },
     {
