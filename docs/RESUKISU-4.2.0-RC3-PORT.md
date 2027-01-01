@@ -1,6 +1,8 @@
 # ReSukiSU `v4.2.0-rc3`: carrying the Samsung delta one release candidate forward
 
-**Status: rebased by hand, applies clean to the tag, nothing compiled, nothing published, not
+**Status: rebased by hand, applies clean to the tag, compiled and published for 23 target pairs and
+the generic daemon, rebuilt with the GFP_ATOMIC fix. Upstream later deleted the v4.2.0-rc3 tag, so
+rebuilds check out commit 239e1e88 through `source_ref` in `.github/workflows/ksu-build.yml`. Not
 device-tested.**
 
 ReSukiSU tagged `v4.2.0-rc3` on 2026-09-22 (`239e1e88`, "manager: refine install page and other minimal

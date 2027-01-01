@@ -145,9 +145,11 @@ built nothing at all. The `kmis` of the generic tier have a sibling here: the KM
 name is read off the file's own name, and two modules claiming one KMI is a feed that offers a device
 two binaries and no way to choose.
 
-The loader is published beside the modules and is not built here, and it serves all three variants:
-upstream ships the same bytes in its stable and preview releases, which is the digest pinned in the
-workflow. These devices run `CONFIG_MODULE_FORCE_LOAD=n`, so a module whose `vermagic` does not name
+The loader is published beside the modules and is not built here, and it serves all four variants.
+A normal branch-following publish resolves it from upstream's newest release; a pinned rebuild through
+the workflow's `ref` input keeps the existing loader, so a module set built from an older upstream
+commit does not move to a newer loader as a side effect. The current feed serves the 2.3.0-r18.4
+loader. These devices run `CONFIG_MODULE_FORCE_LOAD=n`, so a module whose `vermagic` does not name
 the running release is refused by the kernel rather than merely discouraged; the loader resolves the
 module's unexported symbols out of `/proc/kallsyms` and patches `vermagic=` in `.modinfo` only after
 the kernel's own message in `/dev/kmsg` asked for it, then retries `init_module(2)` once. That is what
