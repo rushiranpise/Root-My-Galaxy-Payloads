@@ -658,8 +658,8 @@
       }
     },
     {
-      "payloadId": "dm3q-S9180ZHS8FZF5-ksun342",
-      "displayName": "Galaxy S23 Ultra | Kernel 5.15.189 | KernelSU-Next 3.4.2 (test)",
+      "payloadId": "dm3q-S9180ZHS8FZF5-ksun350",
+      "displayName": "Galaxy S23 Ultra | Kernel 5.15.189 | KernelSU-Next 3.5.0 (test)",
       "models": ["SM-S9180", "SM-S918N", "SM-S918Q", "SM-S918U", "SM-S918W", "SM-S918U1"],
       "kernelVersions": ["5.15.189"],
       "flavor": "kernelsu-next",
@@ -669,9 +669,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-dm3q-S9180ZHS8FZF5-kdp",
-        "size": 4310384,
-        "sha256": "71d4fa01d125e984781d9d40c91f6514c2c0c7acc8cabfccc3629d2c57aa769e",
-        "version": "3.4.2"
+        "size": 4415088,
+        "sha256": "975fb161c36e748d7782a4009bf8947acf5a98e07a388ea155b4096d3086fbd2",
+        "version": "3.5.0"
       }
     },
     {
