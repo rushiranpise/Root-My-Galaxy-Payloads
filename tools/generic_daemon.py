@@ -79,7 +79,7 @@ SELF_TEST = {
     "ksud-samsung-android12-5.10-kdp": (["android12-5.10", "android14-6.1", "android15-6.6"], None),
     "ksud-samsung-android14-6.1-kdp": (["android14-6.1", "android15-6.6"], None),
     "ksud-s25u-kdp": (["android15-6.6"], None),
-    "ksud-next-pa3q-S938USQSCCZF9-kdp": (["android15-6.6"], "3.4.0"),
+    "ksud-next-pa3q-S938USQSCCZF9-kdp": (["android15-6.6"], "3.5.0"),
     "ksud-rsksu-pa3q-S938USQSCCZF9-kdp": (["android15-6.6"], "4.2.0-rc3"),
 }
 
