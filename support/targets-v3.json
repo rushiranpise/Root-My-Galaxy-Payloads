@@ -348,8 +348,8 @@
       }
     },
     {
-      "payloadId": "e2s-S926BXXUEDZDR-ksun342",
-      "displayName": "Galaxy S24+ | Kernel 6.1.157 | KernelSU-Next 3.4.2 (test)",
+      "payloadId": "e2s-S926BXXUEDZDR-ksun350",
+      "displayName": "Galaxy S24+ | Kernel 6.1.157 | KernelSU-Next 3.5.0 (test)",
       "models": ["SM-S926B"],
       "kernelVersions": ["6.1.157"],
       "flavor": "kernelsu-next",
@@ -360,9 +360,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-e2s-S926BXXUEDZDR-kdp",
-        "size": 4314992,
-        "sha256": "53eb01f2b73770c660168da32fb5b816cc3f3bcbd14522d168dc64e951dda0cc",
-        "version": "3.4.2"
+        "size": 4414832,
+        "sha256": "d2905cadd2ad6203a75b4b89d793d34bddd0d2fbf6eb4cb006f8af8a2babcb0d",
+        "version": "3.5.0"
       }
     },
     {
