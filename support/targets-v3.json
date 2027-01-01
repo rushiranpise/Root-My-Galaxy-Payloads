@@ -965,8 +965,8 @@
       }
     },
     {
-      "payloadId": "pa3q-S938USQSCCZF9-ksun342",
-      "displayName": "Galaxy S25 Ultra | KernelSU-Next 3.4.2 (test)",
+      "payloadId": "pa3q-S938USQSCCZF9-ksun350",
+      "displayName": "Galaxy S25 Ultra | KernelSU-Next 3.5.0 (test)",
       "models": ["SM-S938U1"],
       "kernelVersions": ["6.6.98"],
       "flavor": "kernelsu-next",
@@ -976,9 +976,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-pa3q-S938USQSCCZF9-kdp",
-        "size": 4289136,
-        "sha256": "ac2fa91592a381fa2cad592f45dcbfcd3f62ea4ff7d3c776c33beb50567cfe7e",
-        "version": "3.4.2"
+        "size": 4384880,
+        "sha256": "6d5befb12939d10c068d9026ed628b0260f65f46c8741815a8a580592ad774f0",
+        "version": "3.5.0"
       }
     },
     {
