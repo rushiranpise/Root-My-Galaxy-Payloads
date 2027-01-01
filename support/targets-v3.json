@@ -228,8 +228,8 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-rsksu-e3q-S928USQS6DZF2-kdp",
-        "size": 4387176,
-        "sha256": "a2c46599462c94e26a4160783e9d03a9e609d6f3c3c9532f10834330a1a16eac",
+        "size": 4401440,
+        "sha256": "f72a499ed4f51ed2cab1a65bfed64607b837d8948636b1d0760976533ca8b78e",
         "version": "4.2.0-rc3"
       }
     },
