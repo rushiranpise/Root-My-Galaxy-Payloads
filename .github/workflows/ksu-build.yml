@@ -42,6 +42,11 @@ on:
         required: false
         type: string
         default: 'v3.3.0'
+      source_ref:
+        description: 'Commit or ref to check out when upstream removed the release tag; ksu_ref remains the version label'
+        required: false
+        type: string
+        default: ''
       ddk_release:
         description: 'DDK image release'
         required: false
@@ -93,6 +98,11 @@ on:
         description: 'Tag to build (needs a matching kernelsu/patches/<name>-<ref>-*.patch)'
         required: true
         default: 'v3.3.0'
+      source_ref:
+        description: 'Commit or ref to check out when upstream removed the release tag; ksu_ref remains the version label'
+        required: false
+        type: string
+        default: ''
       ddk_release:
         description: 'DDK image release'
         required: true
@@ -176,6 +186,7 @@ env:
   # mismatch it is. `generic_kmis` first, then the compile check's own list.
   KMI_SET: ${{ inputs.generic_kmis || inputs.kmi || '["android15-6.6","android14-6.1"]' }}
   KSU_REF: ${{ inputs.ksu_ref || 'v3.3.0' }}
+  SOURCE_REF: ${{ inputs.source_ref || '' }}
   PATCH: kernelsu/patches/${{ fromJSON('{"kernelsu":"KernelSU","kernelsu-next":"KernelSU-Next","kernelsu-next-test":"KernelSU-Next","resukisu":"ReSukiSU"}')[inputs.flavor || 'kernelsu'] }}-${{ inputs.ksu_ref || 'v3.3.0' }}-samsung-kdp-rkp-defex.patch
   # How `ksud` has to be asked for. KernelSU is one Cargo workspace at its root, so its package is
   # selected by name; the other two have no workspace at all - `ksud` and `ksuinit` are separate
@@ -245,12 +256,22 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: ${{ env.FLAVOR_REPO }}
-          ref: ${{ env.KSU_REF }}
+          ref: ${{ env.SOURCE_REF || env.KSU_REF }}
           path: KernelSU
           # `ksud`'s build script derives VERSION_CODE from `git describe`. A shallow, tagless clone
           # makes it warn and fall back to 0.0.0, which is not what a real build stamps.
           fetch-depth: 0
           fetch-tags: true
+
+      - name: Restore the release tag at a pinned source commit
+        if: env.SOURCE_REF != ''
+        run: |
+          # Some upstreams delete old tags (ReSukiSU v4.2.0-rc3 is one). `source_ref` checks out
+          # the immutable commit; the release label in `ksu_ref` still has to exist as a tag for
+          # `git describe` and the exact-tag checks, so put it on this checkout only.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE/KernelSU"
+          git -C KernelSU tag -f "$KSU_REF" HEAD
+          test "$(git -C KernelSU describe --tags --exact-match HEAD)" = "$KSU_REF"
 
       - name: Point the suspended Kernel-SU dependencies at KernelSU2
         run: |
@@ -407,7 +428,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: ${{ env.FLAVOR_REPO }}
-          ref: ${{ env.KSU_REF }}
+          ref: ${{ env.SOURCE_REF || env.KSU_REF }}
           path: KernelSU
           # The whole history, because the module's version is `30000 + git rev-list --count HEAD`
           # at the tag (kernel/Kbuild) and a depth-1 clone counts 1. Kbuild does try
@@ -416,6 +437,16 @@ jobs:
           # with - fetch it here, and assert it below.
           fetch-depth: 0
           fetch-tags: true
+
+      - name: Restore the release tag at a pinned source commit
+        if: env.SOURCE_REF != ''
+        run: |
+          # Some upstreams delete old tags (ReSukiSU v4.2.0-rc3 is one). `source_ref` checks out
+          # the immutable commit; the release label in `ksu_ref` still has to exist as a tag for
+          # `git describe` and the exact-tag checks, so put it on this checkout only.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE/KernelSU"
+          git -C KernelSU tag -f "$KSU_REF" HEAD
+          test "$(git -C KernelSU describe --tags --exact-match HEAD)" = "$KSU_REF"
 
       - name: Apply the Samsung patch
         # Two lines here, and the first one is load-bearing: this checkout belongs to the container's user,
@@ -564,12 +595,22 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: ${{ env.FLAVOR_REPO }}
-          ref: ${{ env.KSU_REF }}
+          ref: ${{ env.SOURCE_REF || env.KSU_REF }}
           path: KernelSU
           # See the compile-check job: the module's version is counted from this history, and this is
           # the module a device is offered, so the count here is the one that matters.
           fetch-depth: 0
           fetch-tags: true
+
+      - name: Restore the release tag at a pinned source commit
+        if: env.SOURCE_REF != ''
+        run: |
+          # Some upstreams delete old tags (ReSukiSU v4.2.0-rc3 is one). `source_ref` checks out
+          # the immutable commit; the release label in `ksu_ref` still has to exist as a tag for
+          # `git describe` and the exact-tag checks, so put it on this checkout only.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE/KernelSU"
+          git -C KernelSU tag -f "$KSU_REF" HEAD
+          test "$(git -C KernelSU describe --tags --exact-match HEAD)" = "$KSU_REF"
 
       - name: Apply the Samsung patch
         # Two lines here, and the first one is load-bearing: this checkout belongs to the container's user,
@@ -704,10 +745,20 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: ${{ env.FLAVOR_REPO }}
-          ref: ${{ env.KSU_REF }}
+          ref: ${{ env.SOURCE_REF || env.KSU_REF }}
           path: KernelSU
           fetch-depth: 0
           fetch-tags: true
+
+      - name: Restore the release tag at a pinned source commit
+        if: env.SOURCE_REF != ''
+        run: |
+          # Some upstreams delete old tags (ReSukiSU v4.2.0-rc3 is one). `source_ref` checks out
+          # the immutable commit; the release label in `ksu_ref` still has to exist as a tag for
+          # `git describe` and the exact-tag checks, so put it on this checkout only.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE/KernelSU"
+          git -C KernelSU tag -f "$KSU_REF" HEAD
+          test "$(git -C KernelSU describe --tags --exact-match HEAD)" = "$KSU_REF"
 
       - name: Point the suspended Kernel-SU dependencies at KernelSU2
         run: |
@@ -1016,12 +1067,22 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: ${{ env.FLAVOR_REPO }}
-          ref: ${{ env.KSU_REF }}
+          ref: ${{ env.SOURCE_REF || env.KSU_REF }}
           path: KernelSU
           # See the compile-check job: `build.rs` derives `VERSION_NAME` from `git describe`, and a
           # tagless checkout stamps a daemon the app reads as "no KernelSU".
           fetch-depth: 0
           fetch-tags: true
+
+      - name: Restore the release tag at a pinned source commit
+        if: env.SOURCE_REF != ''
+        run: |
+          # Some upstreams delete old tags (ReSukiSU v4.2.0-rc3 is one). `source_ref` checks out
+          # the immutable commit; the release label in `ksu_ref` still has to exist as a tag for
+          # `git describe` and the exact-tag checks, so put it on this checkout only.
+          git config --global --add safe.directory "$GITHUB_WORKSPACE/KernelSU"
+          git -C KernelSU tag -f "$KSU_REF" HEAD
+          test "$(git -C KernelSU describe --tags --exact-match HEAD)" = "$KSU_REF"
 
       - name: Point the suspended Kernel-SU dependencies at KernelSU2
         run: |
