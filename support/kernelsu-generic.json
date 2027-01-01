@@ -12,7 +12,7 @@
       "daemon": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-generic-kdp",
         "size": 4474008,
-        "sha256": "2aa4f6af8f74cbc11505fa100039eb7a4d49455f27359dffef25feff5b1c5610",
+        "sha256": "b712fcd877c6ebb71e181207da4f196c413a96144ccd8f5f52ba53cd511ef41d",
         "version": "3.3.2"
       }
     },
