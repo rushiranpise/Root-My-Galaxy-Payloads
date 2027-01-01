@@ -485,8 +485,8 @@
       }
     },
     {
-      "payloadId": "a36xq-A366WVLS3AYG1-ksun342",
-      "displayName": "Galaxy A36 5G | Kernel 6.6.46 | KernelSU-Next 3.4.2 (test)",
+      "payloadId": "a36xq-A366WVLS3AYG1-ksun350",
+      "displayName": "Galaxy A36 5G | Kernel 6.6.46 | KernelSU-Next 3.5.0 (test)",
       "models": ["SM-A366W"],
       "kernelVersions": ["6.6.46"],
       "flavor": "kernelsu-next",
@@ -496,9 +496,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-A366WVLS3AYG1-kdp",
-        "size": 4289136,
-        "sha256": "939999cf42d441c1af8bb4bd0bd292ee30e70775a659b60bad6f59a8743d2628",
-        "version": "3.4.2"
+        "size": 4385008,
+        "sha256": "5362e16fae099fbf08783ca2b50cfbe4cc07d80ef9e846bb23888d63ef6a67cc",
+        "version": "3.5.0"
       }
     },
     {
