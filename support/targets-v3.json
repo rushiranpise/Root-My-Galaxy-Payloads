@@ -913,8 +913,8 @@
       }
     },
     {
-      "payloadId": "e3q-S9280ZCS6DZF2-ksun342",
-      "displayName": "Galaxy S24 Ultra China | Kernel 6.1.145 (S9280ZCS6DZF2) | KernelSU-Next 3.4.2 (test)",
+      "payloadId": "e3q-S9280ZCS6DZF2-ksun350",
+      "displayName": "Galaxy S24 Ultra China | Kernel 6.1.145 (S9280ZCS6DZF2) | KernelSU-Next 3.5.0 (test)",
       "models": ["SM-S9280"],
       "kernelVersions": ["6.1.145"],
       "flavor": "kernelsu-next",
@@ -925,9 +925,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-e3q-S9280ZCS6DZF2-kdp",
-        "size": 4314992,
-        "sha256": "00c4eb7df40e2bc5501adcdad4da87f1e9f5f4e247fae47da55c8b15c9d9e0b4",
-        "version": "3.4.2"
+        "size": 4414832,
+        "sha256": "55f5621ce2d69ec47822e48082b06f8b4db882b964180d45f52a1f4df44b446d",
+        "version": "3.5.0"
       }
     },
     {
