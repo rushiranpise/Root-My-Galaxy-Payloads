@@ -435,8 +435,8 @@
       }
     },
     {
-      "payloadId": "essi-A566EXXSCCZG6-ksun342",
-      "displayName": "Galaxy A56 5G | Kernel 6.6.102 | KernelSU-Next 3.4.2 (test)",
+      "payloadId": "essi-A566EXXSCCZG6-ksun350",
+      "displayName": "Galaxy A56 5G | Kernel 6.6.102 | KernelSU-Next 3.5.0 (test)",
       "models": ["SM-A5660", "SM-A566B", "SM-A566E", "SM-A566S", "SM-A566U1", "SM-A566W"],
       "kernelVersions": ["6.6.102"],
       "flavor": "kernelsu-next",
@@ -446,9 +446,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-A566EXXSCCZG6-kdp",
-        "size": 4289136,
-        "sha256": "bd2efb7471a931925f7a1d7dabb6199d34fe5f33a9014fb8992ce6f8e7cf0bfe",
-        "version": "3.4.2"
+        "size": 4385008,
+        "sha256": "2d5d036c91aca47bda0ab74f01d61049ea8899af54a2ca4a6e69cd16166a0f72",
+        "version": "3.5.0"
       }
     },
     {
