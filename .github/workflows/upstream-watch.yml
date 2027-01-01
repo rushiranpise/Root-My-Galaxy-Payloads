@@ -61,11 +61,9 @@ permissions:
   contents: write
   issues: write
 
-concurrency:
-  # Never two at once: they write to the branch the feed is read from, and a pair built against a
-  # tag a newer run has already moved past is a wasted DDK pull at best.
-  group: upstream-watch
-  cancel-in-progress: false
+# No workflow-level concurrency group here: GitHub keeps only one pending run per group and cancels
+# older waiting runs, so queued publishes would be lost. The detect and publish jobs rebase and
+# retry their pushes instead.
 
 jobs:
   # ---------------------------------------------------------------------------------------------
@@ -214,8 +212,25 @@ jobs:
           git add kernelsu/patches
           git commit -q -m "build(ksu): rebase the Samsung patches onto the latest releases" \
             -m "Each patch carries the same delta onto the new tag; where carrying it needed a merge, the run's summary lists the files and what was resolved in them."
-          git pull --rebase --autostash
-          git push
+          branch="${GITHUB_REF_NAME}"
+          # Rebase and retry instead of using a shared concurrency group: GitHub allows only one
+          # pending run in a group and cancels the older waiting one, so a queued rebase would be
+          # lost before it starts.
+          for attempt in $(seq 1 10); do
+            if ! git pull --rebase --autostash origin "$branch"; then
+              git rebase --abort >/dev/null 2>&1 || true
+              echo "::error::patch commit could not rebase onto origin/$branch"
+              exit 1
+            fi
+            if git push origin "HEAD:refs/heads/$branch"; then
+              echo "Pushed the patch commit on attempt $attempt"
+              exit 0
+            fi
+            echo "Push attempt $attempt lost a race, retrying"
+            sleep $((attempt * 2 + RANDOM % 3))
+          done
+          echo "::error::patch commit was not pushed after 10 attempts"
+          exit 1
 
       - name: Collect
         id: collect
@@ -397,8 +412,29 @@ jobs:
         run: |
           # A no-op when nothing published, or when the feed already served every pair: an up-to-date
           # `git push` succeeds with nothing to say.
-          git pull --rebase --autostash
-          git push
+          branch="${GITHUB_REF_NAME}"
+          # Rebase and retry instead of using a shared concurrency group: GitHub allows only one
+          # pending run in a group and cancels the older waiting one, so a queued batch publish
+          # would be lost before it starts.
+          for attempt in $(seq 1 10); do
+            if ! git pull --rebase --autostash origin "$branch"; then
+              git rebase --abort >/dev/null 2>&1 || true
+              echo "::error::batch commit could not rebase onto origin/$branch"
+              exit 1
+            fi
+            if [ -z "$(git rev-list FETCH_HEAD..HEAD)" ]; then
+              echo "Nothing to push: the branch already serves this batch"
+              exit 0
+            fi
+            if git push origin "HEAD:refs/heads/$branch"; then
+              echo "Pushed the batch commit on attempt $attempt"
+              exit 0
+            fi
+            echo "Push attempt $attempt lost a race, retrying"
+            sleep $((attempt * 2 + RANDOM % 3))
+          done
+          echo "::error::batch commit was not pushed after 10 attempts"
+          exit 1
 
       - name: The pairs that did not publish
         if: steps.publish.outcome == 'failure'

@@ -630,9 +630,9 @@ jobs:
     needs: daemon
     if: inputs.publish
     runs-on: ubuntu-latest
-    concurrency:
-      group: publish-kernelsu-susfs
-      cancel-in-progress: false
+    # No shared job-level concurrency group here: GitHub keeps only one pending job per group and
+    # cancels any older waiting job, so a batch dispatch loses publishes. This job rebases and
+    # retries its push instead.
     steps:
       - name: Checkout payloads
         uses: actions/checkout@v7
@@ -717,5 +717,22 @@ jobs:
           done
           git commit -q -m "build(payloads): publish the susfs daemon for ${{ inputs.kmi || 'android15-6.6' }}" \
             -m "Built from $SUSFS_REPO@$SUSFS_REF merged into KernelSU-Next $KSU_REF by the ${{ github.workflow }} workflow."
-          git pull --rebase --autostash
-          git push
+          branch="${GITHUB_REF_NAME}"
+          # Rebase and retry instead of using a shared concurrency group: GitHub allows only one
+          # pending job in a group and cancels the older waiting one, so a queued publish would be
+          # lost before it starts.
+          for attempt in $(seq 1 10); do
+            if ! git pull --rebase --autostash origin "$branch"; then
+              git rebase --abort >/dev/null 2>&1 || true
+              echo "::error::publish commit could not rebase onto origin/$branch"
+              exit 1
+            fi
+            if git push origin "HEAD:refs/heads/$branch"; then
+              echo "Pushed the publish commit on attempt $attempt"
+              exit 0
+            fi
+            echo "Push attempt $attempt lost a race, retrying"
+            sleep $((attempt * 2 + RANDOM % 3))
+          done
+          echo "::error::publish commit was not pushed after 10 attempts"
+          exit 1
