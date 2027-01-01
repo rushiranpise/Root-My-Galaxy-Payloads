@@ -360,8 +360,8 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-e2s-S926BXXUEDZDR-kdp",
-        "size": 4309400,
-        "sha256": "43745d9677c0f8760006d369f446a91614125e515c526d4d0412249cd362eac1",
+        "size": 4314992,
+        "sha256": "53eb01f2b73770c660168da32fb5b816cc3f3bcbd14522d168dc64e951dda0cc",
         "version": "3.4.2"
       }
     },
