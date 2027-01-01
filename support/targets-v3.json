@@ -65,8 +65,8 @@
       }
     },
     {
-      "payloadId": "pa2q-S9360ZCSCCZG1-ksun342",
-      "displayName": "Galaxy S25+ | Kernel 6.6.98 | KernelSU-Next 3.4.2 (test)",
+      "payloadId": "pa2q-S9360ZCSCCZG1-ksun350",
+      "displayName": "Galaxy S25+ | Kernel 6.6.98 | KernelSU-Next 3.5.0 (test)",
       "models": [
         "SM-S9360"
       ],
@@ -78,9 +78,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-pa2q-S9360ZCSCCZG1-kdp",
-        "size": 4289136,
-        "sha256": "b155c6eb2a04ba687b88bbfb2df02dff7b1e51b091d6e71f4c2f80bd36093dfe",
-        "version": "3.4.2"
+        "size": 4385008,
+        "sha256": "c8b82037d6c8accbc08af1439306af252db2ca8e8cabeec1da52ec793bad27e6",
+        "version": "3.5.0"
       }
     },
     {
