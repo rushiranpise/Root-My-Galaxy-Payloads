@@ -78,6 +78,11 @@ on:
         required: false
         type: boolean
         default: false
+      ref:
+        description: 'Branch or commit to build instead of the tracked branch; empty uses SUSFS_REFS'
+        required: false
+        type: string
+        default: ''
       url_prefix:
         description: 'Raw-URL prefix the feed serves artifacts from'
         required: false
@@ -171,11 +176,18 @@ jobs:
           set -eu
           REF=$(python3 -c "import json,os;print(json.loads(os.environ['SUSFS_REFS'])[os.environ['VARIANT']])")
           VERSION=$(python3 -c "import json,os;v=json.loads(os.environ['SUSFS_VERSIONS'])[os.environ['VARIANT']];print('' if v is None else v)")
+          # A dispatch may pin this rebuild to the commit its feed entry already names, when the
+          # tracked branch no longer holds the tree the payload was built from.
+          if [ -n "${REF_OVERRIDE:-}" ]; then
+            echo "ref override: $REF -> $REF_OVERRIDE"
+            REF="$REF_OVERRIDE"
+          fi
           echo "VARIANT_REF=$REF" >> "$GITHUB_ENV"
           echo "VARIANT_VERSION=$VERSION" >> "$GITHUB_ENV"
           echo "variant $VARIANT: $SUSFS_REPO@$REF (version ${VERSION:-<none>})"
         env:
           VARIANT: ${{ matrix.variant }}
+          REF_OVERRIDE: ${{ inputs.ref }}
 
       - name: Checkout the susfs sources at that commit
         uses: actions/checkout@v7
@@ -377,6 +389,8 @@ jobs:
           path: artifacts
 
       - name: Place them per variant, and write the manifest
+        env:
+          REF_INPUT: ${{ inputs.ref }}
         run: |
           set -eu
           # The layout is the feed's: one directory per variant, which is also what makes "all of
@@ -396,19 +410,30 @@ jobs:
           for variant in built:
               shutil.rmtree(pathlib.Path("susfs") / variant, ignore_errors=True)
 
-          # The commit each variant's branch resolved to *this run*. Resolved here, after the modules
-          # were built, and recorded in the feed's `source.ref`: with the branch as the input, this is
-          # the only thing that makes an artifact answerable to a revision.
+          # The commit each variant's branch resolved to *this run*, or the commit a dispatch chose
+          # through `ref`. Resolved here, after the modules were built, and recorded in the feed's
+          # `source.ref`: with the branch as the input, this is the only thing that makes an artifact
+          # answerable to a revision.
           import subprocess
+          override = os.environ.get("REF_INPUT", "").strip()
           for variant, branch in refs.items():
-              head = subprocess.run(
-                  ["git", "ls-remote", "https://github.com/" + os.environ["SUSFS_REPO"] + ".git",
-                   "refs/heads/" + branch],
-                  capture_output=True, text=True, check=True,
-              ).stdout.split()
+              ref = override or branch
+              url = "https://github.com/" + os.environ["SUSFS_REPO"] + ".git"
+              if override and len(ref) == 40 and all(c in "0123456789abcdef" for c in ref.lower()):
+                  head = [ref]
+              else:
+                  head = subprocess.run(
+                      ["git", "ls-remote", url, "refs/heads/" + ref],
+                      capture_output=True, text=True, check=True,
+                  ).stdout.split()
+                  if not head and override:
+                      head = subprocess.run(
+                          ["git", "ls-remote", url, ref],
+                          capture_output=True, text=True, check=True,
+                      ).stdout.split()
               if not head:
-                  raise SystemExit(f"upstream has no branch {branch} for variant {variant}")
-              print(f"{variant}: {branch} -> {head[0][:12]}")
+                  raise SystemExit(f"upstream has no branch or ref {ref} for variant {variant}")
+              print(f"{variant}: {ref} -> {head[0][:12]}")
               refs[variant] = head[0]
 
           records = {}
