@@ -184,9 +184,11 @@ lets the nested call fall through. The guard is keyed on the task rather than a
 global latch, so unrelated tasks never block each other, and a task that dies
 inside a replacement leaks one small entry instead of wedging later calls into
 fail-open. Because the guard runs in the kprobe pre-handler, its XArray store
-uses `GFP_ATOMIC`: the allocator must not sleep while preemption is disabled,
-and an allocation failure leaves the pre-handler to fall through to the stock
-SELinux handler without hiding anything.
+uses `GFP_ATOMIC`: a blocking `GFP_KERNEL` store is unsafe there because the
+allocator may sleep while preemption is disabled, not because it always fails.
+A `GFP_ATOMIC` store cannot sleep, but it may fail under memory pressure; on
+that failure the guard stays unset and the pre-handler falls through to the
+stock SELinux handler without hiding anything.
 
 The route each slot takes is in the log, one line per slot:
 
