@@ -710,8 +710,8 @@
       }
     },
     {
-      "payloadId": "e1s-S921NKSSFDZF3-ksun342",
-      "displayName": "Galaxy S24 | Kernel 6.1.157 | KernelSU-Next 3.4.2 (test)",
+      "payloadId": "e1s-S921NKSSFDZF3-ksun350",
+      "displayName": "Galaxy S24 | Kernel 6.1.157 | KernelSU-Next 3.5.0 (test)",
       "models": ["SM-S921N"],
       "kernelVersions": ["6.1.157"],
       "flavor": "kernelsu-next",
@@ -722,9 +722,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-e1s-S921NKSSFDZF3-kdp",
-        "size": 4314992,
-        "sha256": "1521273563f5a1bafefd6feca6029d25c12e3980a85eaf3ad9aaa6a45be0f083",
-        "version": "3.4.2"
+        "size": 4414832,
+        "sha256": "c6d0e19a851ff074b678a9cfc19a13df95bcfcb045d210b7bf493a89120abf31",
+        "version": "3.5.0"
       }
     },
     {
