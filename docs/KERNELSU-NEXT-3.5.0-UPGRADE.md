@@ -1,11 +1,11 @@
 # KernelSU-Next v3.5.0 upgrade
 
-**Status: rebased, nothing compiled, nothing published, not device-tested.**
+**Status: rebased, compiled in CI, published for the six CVE-2026-98260 S25 targets, not device-tested.**
 
 KernelSU-Next released `v3.5.0` on 2026-12-31 (tag `11c5ff88ed5da6dde1ffef055335352a37c36ae6`,
 "New Crowdin updates (#1835)"). The Samsung patch has been rebased onto that tag and verified with
-`git apply --check` against a fresh checkout of the tag. It has not been through the DDK, so no
-v3.5.0 module or `ksud` exists yet. The patch is committed as:
+`git apply --check` against a fresh checkout of the tag. `ksu-build.yml` compiled the patch and
+published a pair for each of the six targets; the patch is committed as:
 
 ```
 kernelsu/patches/KernelSU-Next-v3.5.0-samsung-kdp-rkp-defex.patch
@@ -13,8 +13,8 @@ kernelsu/patches/KernelSU-Next-v3.5.0-samsung-kdp-rkp-defex.patch
 
 The tag has 3808 commits, so the module reports `30000 + 3808 = 33808` and the daemon reports
 `3.5.0`. The six CVE-2026-98260 S25 targets (`kernelsu-next` entries ending in
-`-cve-2026-98260-ksun`) still point at their v3.4.2 pairs until the new pairs are built and
-published.
+`-cve-2026-98260-ksun`) now point at v3.5.0 daemon artifacts, with matching `android15-6.6`
+module files published beside them. The pairs are **not device-tested**.
 
 ## New upstream hooks and fallback coverage
 
@@ -63,10 +63,16 @@ All other patch files applied cleanly, including the userspace staged-daemon cha
   informational notes are the same late-load/setuid observations as the earlier Next trees.
 - Self-tests for `check_rkp_branch.py`, `check_pair_version.py`, `pairs.py` and `update_feed.py`
   pass.
-- No local kernel compile was possible (no Docker or clang in this workspace). The patch must be
-  built by `ksu-build.yml` after it is pushed.
+- Six `ksu-build.yml` runs compiled the patch for `android15-6.6`. The module compile checks,
+  `ksud` build, pair module, pair daemon, and publish job passed for every target:
+  `pa2q-S936BXXSEDZL1`, `pa3q-S9380ZHSFDZL1`, `pa3q-S938BXXSEDZL1`, `pa3q-S938U1UESEDZK6`,
+  `pa3q-S938U1UESEDZL3`, `pa3q-S938U1UEUDDZJB`.
+- The feed points all six entries at their v3.5.0 daemons. Each entry's size and SHA-256 match
+  the committed daemon, and the matching `android15-6.6` module file is committed beside it.
+  The workflow left their display names at 3.4.2, so they were corrected to 3.5.0 here;
+  `update_feed.py` now retitles stable-id entries on future republishes.
+- The workflow's publish queue cancelled three publish jobs while they waited behind other
+  publishes; those jobs were re-run one at a time and succeeded. The pairs did not rebuild.
 
-Next step: push the patch and run `ksu-build.yml` for each of the six CVE-2026-98260 targets
-(`pa2q-S936BXXSEDZL1`, `pa3q-S9380ZHSFDZL1`, `pa3q-S938BXXSEDZL1`, `pa3q-S938U1UESEDZK6`,
-`pa3q-S938U1UESEDZL3`, `pa3q-S938U1UEUDDZJB`) with `flavor=kernelsu-next`, `ksu_ref=v3.5.0` and
-`publish=true`, then update the feed and device-test the resulting pairs.
+Remaining work: device-test the six v3.5.0 pairs, including SELinux hide enable/disable with the
+new `inode_setxattr` and `sel_read_sidtab_hash_stats` hooks.
