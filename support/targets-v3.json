@@ -976,8 +976,8 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-pa3q-S938USQSCCZF9-kdp",
-        "size": 4283544,
-        "sha256": "17190d5ddbf9fdfd0a6658c737c4f5edfa4c587eeb04c2fadb4abd617e5b1b43",
+        "size": 4289136,
+        "sha256": "ac2fa91592a381fa2cad592f45dcbfcd3f62ea4ff7d3c776c33beb50567cfe7e",
         "version": "3.4.2"
       }
     },
