@@ -761,8 +761,8 @@
       }
     },
     {
-      "payloadId": "dm1q-S911U1UES6DYI3-ksun342",
-      "displayName": "Galaxy S23 (base) | Kernel 5.15.153 | tracefs/MCAST route | KernelSU-Next 3.4.2 (test)",
+      "payloadId": "dm1q-S911U1UES6DYI3-ksun350",
+      "displayName": "Galaxy S23 (base) | Kernel 5.15.153 | tracefs/MCAST route | KernelSU-Next 3.5.0 (test)",
       "models": ["SM-S911U1"],
       "kernelVersions": ["5.15.153"],
       "flavor": "kernelsu-next",
@@ -772,9 +772,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-dm1q-S911U1UES6DYI3-kdp",
-        "size": 4310384,
-        "sha256": "d3e801d06a348119eeac1ecbd37ad4ca14e0722aa462d22b209e8e6da896b1a0",
-        "version": "3.4.2"
+        "size": 4415088,
+        "sha256": "2edeab99a9b99b2e2bcbc5d95d8dcfe643fa2f378fce9c126effad9a74297486",
+        "version": "3.5.0"
       }
     },
     {
