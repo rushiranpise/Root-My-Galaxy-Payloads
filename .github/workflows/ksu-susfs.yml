@@ -43,7 +43,7 @@ on:
       ksu_ref:
         description: 'KernelSU-Next tag to build (needs a matching kernelsu/patches patch)'
         required: false
-        default: 'v3.4.2'
+        default: 'v3.5.0'
       susfs_ref:
         description: 'Upstream susfs commit to merge in'
         required: false
@@ -74,21 +74,12 @@ permissions:
 
 env:
   SUSFS_REPO: inforcqb/susfs4ksu-lkm
-  KSU_REF: ${{ inputs.ksu_ref || 'v3.4.2' }}
+  KSU_REF: ${{ inputs.ksu_ref || 'v3.5.0' }}
   # Pinned rather than branch-following, which is where this differs from the tier's variants: a merge is
   # a build, and a moving ref would make a daemon's provenance a different answer every dispatch. This
   # pin is the control-node su-gate work (#106, #109) and leaves `kernel/lsm_hook.c` untouched, so the
   # `samsung` overlay's surface still fits it; the DDK run is what proves the merge compiles.
   SUSFS_REF: ${{ inputs.susfs_ref || 'ba5c6d00977719f43cc827d362374a192c0e5c1a' }}
-  # Follows the tag rather than naming one, which is what `ksu-build.yml` does with the same value: a
-  # run for a release nobody has built before used to fail at the patch step with a file that is not
-  # there, and the fix is a name derived from the input rather than an edit to this line.
-  #
-  # One ref resolves to something other than that delta: `test`, KernelSU-Next's own line, whose tree
-  # carries the delta already and whose name answers here with the compat patch `ksu-build.yml` applies
-  # to it. Kept as one expression rather than a condition, because the fused tree wants the same two
-  # fixes either way - and a run for a ref with no patch of ours fails at the apply, by name.
-  PATCH: kernelsu/patches/KernelSU-Next-${{ inputs.ksu_ref || 'v3.4.2' }}-samsung-kdp-rkp-defex.patch
 
 jobs:
   build:
@@ -120,7 +111,17 @@ jobs:
       - name: Apply our Samsung delta
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE/KernelSU"
-          git -C KernelSU apply --verbose "$GITHUB_WORKSPACE/$PATCH"
+          # The patch name follows KSU_REF, which is what `ksu-build.yml` does with the same value: a
+          # run for a release nobody has built before used to fail at the patch step with a file that
+          # is not there, and the fix is a name derived from the run's ref rather than an edit here.
+          #
+          # One ref resolves to something other than that delta: `test`, KernelSU-Next's own line,
+          # whose tree carries the delta already and whose name answers here with the compat patch
+          # `ksu-build.yml` applies to it. Derived directly from KSU_REF so the tag, fallback and
+          # patch path cannot disagree - and a run for a ref with no patch of ours fails at the apply,
+          # by name.
+          git -C KernelSU apply --verbose \
+            "$GITHUB_WORKSPACE/kernelsu/patches/KernelSU-Next-$KSU_REF-samsung-kdp-rkp-defex.patch"
           python3 tools/check_rkp_branch.py --self-test
           python3 tools/check_rkp_branch.py --tree KernelSU
 
