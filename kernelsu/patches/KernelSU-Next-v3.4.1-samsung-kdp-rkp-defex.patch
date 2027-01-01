@@ -571,7 +571,7 @@ index 033cab8..25b7c0a 100644
 +
 +    if (xa_load(&sel_hide_probe_guard, (unsigned long)current))
 +        return false;
-+    old = xa_store(&sel_hide_probe_guard, (unsigned long)current, current, GFP_KERNEL);
++    old = xa_store(&sel_hide_probe_guard, (unsigned long)current, current, GFP_ATOMIC);
 +    return !IS_ERR(old);
 +}
 +
