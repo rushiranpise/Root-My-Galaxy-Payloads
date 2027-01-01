@@ -772,8 +772,8 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-dm1q-S911U1UES6DYI3-kdp",
-        "size": 4304792,
-        "sha256": "642f9e32e0273d9fc17bb3976b9747b002ab21ff5da62be80ab2e08a960956a4",
+        "size": 4310384,
+        "sha256": "d3e801d06a348119eeac1ecbd37ad4ca14e0722aa462d22b209e8e6da896b1a0",
         "version": "3.4.2"
       }
     },
