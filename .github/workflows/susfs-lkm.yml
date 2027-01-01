@@ -465,6 +465,10 @@ jobs:
           find susfs -name '*.ko' | sort
 
       - name: The loader, resolved from upstream's newest release
+        # A pinned rebuild (`ref`) keeps the loader the published modules already used. Upstream's
+        # newest release now belongs to a newer module line, and a historical rebuild must not move
+        # the shared loader to it as a side effect.
+        if: inputs.ref == ''
         run: |
           set -eu
           # Resolved, not pinned. Upstream tags a release per build and the asset moves with it, so a

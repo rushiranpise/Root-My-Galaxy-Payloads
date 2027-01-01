@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "loader": {
     "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/susfs/susfs_insmod",
-    "size": 239912,
-    "sha256": "c334d52cd74b1ec0bbf0a4983a7b78ae7bf8032e5102897d0341e26157e3d7cb"
+    "size": 33088,
+    "sha256": "16a722d2158ff629e9e3d6d056e8333f15971410965ce5894216ed80dbfa44a4"
   },
   "variants": [
     {
