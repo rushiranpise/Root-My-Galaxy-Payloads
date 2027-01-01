@@ -140,8 +140,8 @@
       }
     },
     {
-      "payloadId": "psq-S9370ZCS9CZG1-ksun342",
-      "displayName": "Galaxy S25 Edge | Kernel 6.6.98 | KernelSU-Next 3.4.2 (test)",
+      "payloadId": "psq-S9370ZCS9CZG1-ksun350",
+      "displayName": "Galaxy S25 Edge | Kernel 6.6.98 | KernelSU-Next 3.5.0 (test)",
       "models": [
         "SM-S9370"
       ],
@@ -153,9 +153,9 @@
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-psq-S9370ZCS9CZG1-kdp",
-        "size": 4289136,
-        "sha256": "669d9d36e56e133eafda0ad66dbcd9b991488afe216aabc0f0c7479b4f449736",
-        "version": "3.4.2"
+        "size": 4385008,
+        "sha256": "0a7af726b974b407b3b96b93361b9443e37614c79700c173662cd86c44c8b0cc",
+        "version": "3.5.0"
       }
     },
     {
