@@ -410,17 +410,24 @@ def apply(
         after_display = display
 
         suffix = _suffix_of(payload_id)
-        if suffix and version:
-            _flavour, old_code = suffix
-            new_code = version_code(version)
-            if new_code and new_code != old_code:
-                after_id = f"{payload_id[: -len(old_code)]}{new_code}"
-                body = body.replace(f'"payloadId": "{payload_id}"', f'"payloadId": "{after_id}"', 1)
+        if version:
+            old_text = None
+            if suffix:
+                _flavour, old_code = suffix
+                new_code = version_code(version)
+                if new_code and new_code != old_code:
+                    after_id = f"{payload_id[: -len(old_code)]}{new_code}"
+                    body = body.replace(f'"payloadId": "{payload_id}"', f'"payloadId": "{after_id}"', 1)
+                old_text = _version_text(old_code)
+            elif artifact.get("version"):
+                # A stable id with no release number (`...-cve-2026-98260-ksun`) keeps its id
+                # across rebuilds, so the stored version is the old label text to retitle.
+                old_text = str(artifact["version"])
             # The display name is retitled on its own, not as part of the id move: the two only
             # travel together for releases whose numeric code changed, and a pre-release pair
             # rebuilt onto a new candidate is exactly the case where the id must stay and the
             # label must not.
-            after_display = _retitled(display, _version_text(old_code), version)
+            after_display = _retitled(display, old_text, version)
             if after_display != display:
                 body = body.replace(f'"displayName": "{display}"', f'"displayName": "{after_display}"', 1)
 
@@ -715,6 +722,44 @@ def self_test() -> int:
                     print(f"  the created entry got {what} wrong")
                     failures += 1
 
+        # A stable id keeps its id across rebuilds, but its label still has to follow the release.
+        stable_feed = (
+            SELF_TEST_FEED
+            .replace(
+                "Galaxy S23 Ultra SM-S918B | Kernel 5.15.189 (S918BXXSAFZF5)",
+                "Galaxy S25 Ultra (US) | S938U1UEUDDZJB | CVE-2026-98260 | KernelSU-Next 3.4.2",
+            )
+            .replace("ksud-dm3q-S918BXXSAFZF5-kdp", "ksud-next-pa3q-S938U1UEUDDZJB-kdp")
+            .replace(
+                '"payloadId": "dm3q-S918BXXSAFZF5"',
+                '"payloadId": "pa3q-S938U1UEUDDZJB-cve-2026-98260-ksun"',
+            )
+            .replace('"version": "3.3.0"', '"version": "3.4.2"')
+        )
+        with open(path, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(stable_feed)
+        apply(
+            repo=directory,
+            feed="feed.json",
+            daemon="ksud-next-pa3q-S938U1UEUDDZJB-kdp",
+            size=4385008,
+            sha256="ab" * 32,
+            version="v3.5.0",
+            payload_ids=[],
+            migrate=False,
+            dry_run=False,
+        )
+        with open(path, encoding="utf-8") as handle:
+            stable = json.load(handle)["payloads"][0]
+        for passed, what in (
+            (stable["payloadId"] == "pa3q-S938U1UEUDDZJB-cve-2026-98260-ksun", "the stable id"),
+            (stable["displayName"].endswith("KernelSU-Next 3.5.0"), "the retitled stable display name"),
+            (stable["kernelsu"]["version"] == "3.5.0", "the stable entry version"),
+        ):
+            if not passed:
+                print(f"  the stable-id republish got {what} wrong")
+                failures += 1
+
         # And a daemon whose target is not in the feed at all is refused rather than invented.
         try:
             _created(
@@ -732,7 +777,7 @@ def self_test() -> int:
             print("  a creation was allowed with no entry describing the device")
             failures += 1
 
-    print(f"self-test: 1 entry shape, 4 payload ids, 3 retitles, 5 siblings, 1 creation, {failures} failure(s)")
+    print(f"self-test: 1 entry shape, 4 payload ids, 3 retitles, 5 siblings, 1 creation, 1 stable-id republish, {failures} failure(s)")
     return 1 if failures else 0
 
 
