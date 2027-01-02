@@ -1327,8 +1327,8 @@
       "kernelVersions": ["5.15.197-android13-3-34492332"],
       "exploit": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/artifacts/gts9fewifi-X510XXSGFZL3/cve-2026-98260-app.so",
-        "size": 4447640,
-        "sha256": "157aea4aa8af74828bda30dc2b97bf4f2b590bfd8de06e05e0ccbf64068f2ac3"
+        "size": 4447960,
+        "sha256": "20fedc57ecf1fd06fc60f10e221ba152e56ce9751bbed02d34e7f565f20b3327"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-gts9fewifi-X510XXSGFZL3-kdp",
@@ -1345,8 +1345,8 @@
       "flavor": "kernelsu-next",
       "exploit": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/artifacts/gts9fewifi-X510XXSGFZL3/cve-2026-98260-app.so",
-        "size": 4447640,
-        "sha256": "157aea4aa8af74828bda30dc2b97bf4f2b590bfd8de06e05e0ccbf64068f2ac3"
+        "size": 4447960,
+        "sha256": "20fedc57ecf1fd06fc60f10e221ba152e56ce9751bbed02d34e7f565f20b3327"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-gts9fewifi-X510XXSGFZL3-kdp",
@@ -1363,8 +1363,8 @@
       "flavor": "resukisu",
       "exploit": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/artifacts/gts9fewifi-X510XXSGFZL3/cve-2026-98260-app.so",
-        "size": 4447640,
-        "sha256": "157aea4aa8af74828bda30dc2b97bf4f2b590bfd8de06e05e0ccbf64068f2ac3"
+        "size": 4447960,
+        "sha256": "20fedc57ecf1fd06fc60f10e221ba152e56ce9751bbed02d34e7f565f20b3327"
       },
       "kernelsu": {
         "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-rsksu-gts9fewifi-X510XXSGFZL3-kdp",
