@@ -16,5 +16,5 @@ Built as `build/gts9fewifi-X510XXSGFZL3/cve-2026-43499-app.so` and copied to the
 name the timer feed serves, `cve-2026-98260-app.so`.
 
 Kernel release: `5.15.197-android13-3-34492332`.
-Artifact size: `4447960` bytes.
-SHA-256: `20fedc57ecf1fd06fc60f10e221ba152e56ce9751bbed02d34e7f565f20b3327`.
+Artifact size: `4448280` bytes.
+SHA-256: `5ff837a31f578d424aa9850ccb17d5528595b1953adc603f92deeb69be9d7544`.
