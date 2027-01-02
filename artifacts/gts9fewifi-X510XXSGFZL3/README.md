@@ -1,0 +1,20 @@
+# X510XXSGFZL3 CVE-2026-98260 payload
+
+This is the FZL3 timer payload for the Wi-Fi Galaxy Tab S9 FE
+(`SM-X510`, codename `gts9fewifi`). It carries the SamTimer chain: timer UAF ->
+pipe read/write -> fake `system_unbound_wq` work -> `call_usermodehelper` ->
+`uhexec` -> KSud late-load.
+
+- `cve-2026-98260-app.so`: the app payload. Its constructor stages the
+  embedded timer binary and `uhexec`, writes the late-load action for the
+  manager package named by `CVE98260_KSU_PACKAGE`, then waits for the
+  `kernelsu` module and prints the success markers the app reads.
+- The timer process parks after the UMH handoff, by design. It must not be
+  killed. A second run in one boot is refused, and a reboot clears it.
+
+Built as `build/gts9fewifi-X510XXSGFZL3/cve-2026-43499-app.so` and copied to the
+name the timer feed serves, `cve-2026-98260-app.so`.
+
+Kernel release: `5.15.197-android13-3-34492332`.
+Artifact size: `4447640` bytes.
+SHA-256: `ce62e5d77c055c66e5791cb572d228b2d2094331ec31a3a03aa8d7720fdb5f48`.

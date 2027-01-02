@@ -63,6 +63,7 @@ APP_PUBLISH_RECIPES := \
   dm3q-S9180ZHS8FZF5=all \
   dm3q-S918BXXSAFZF5=all \
   gts9-X710XXS6EZF1=all \
+  gts9fewifi-X510XXSGFZL3=all \
   e3q-S9280ZCS6DZF2=stable \
   e3q-S928BXXS6DZF2=stable \
   e3q-S928USQS6DZF2=stable \
