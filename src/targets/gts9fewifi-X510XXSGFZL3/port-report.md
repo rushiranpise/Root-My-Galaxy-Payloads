@@ -88,7 +88,7 @@ All addresses below are link-time values from `vmlinux.nm` / `vmlinux.elf`; all 
 
 ### Pipe offsets
 
-- `PIPE_INFO_REQ 0xb8`, `PIPE_INFO_ALLOC 0xc0`, `PIPE_BUFS_REQ 0x280`
+- `PIPE_INFO_REQ 0xb8`, `PIPE_INFO_ALLOC 0x100`, `PIPE_BUFS_REQ 0x280` (this kernel has no kmalloc-192 cache; kmalloc requests from 129 to 256 bytes use the 0x100 bucket, so the 0xb8 pipe inode request shows `bytes_alloc=0x100`)
 - `PIPE_INFO_BUF_OFF 0xa8`, `PIPE_BUF_FAKE_OFF 0x28`
 
 ### Workqueue and UMH offsets
@@ -104,19 +104,19 @@ All addresses below are link-time values from `vmlinux.nm` / `vmlinux.elf`; all 
 
 - Source `timer.c`, `payload.c` and `uhexec` come from `pa3q-S938U1UESEDZL3` (6.6.127); all target-specific addresses and struct offsets were replaced with the derived X510 values.
 - `dup_task_struct` calls `kmem_cache_alloc` (`0xffffffc0080dab94`), not `kmem_cache_alloc_node`; only `kmem_cache_alloc` is enabled for tracing.
-- The tracepoint field offsets were confirmed from `kmem_cache_alloc`: `bytes_req` is `kmem_cache::object_size` (`0x1c`) and `bytes_alloc` is `kmem_cache::size` (`0x18`). KDP ro-cred records are matched as `0xd0`/`0x100`; normal cred records as `0xb0`/`0xc0`.
+- The tracepoint field offsets were confirmed from `kmem_cache_alloc`: `bytes_req` is `kmem_cache::object_size` (`0x1c`) and `bytes_alloc` is `kmem_cache::size` (`0x18`). On the `kmalloc` tracepoint, `bytes_req` is the requested length and `bytes_alloc` is the selected bucket size. KDP ro-cred records are matched as `0xd0`/`0x100`; normal cred records as `0xb0`/`0xc0`.
 - Hardcoded `0x38`/`0x3c` reads of `worker_pool.nr_workers`/`nr_idle` were replaced with `POOL_NR_WORKERS_OFF`/`POOL_NR_IDLE_OFF`.
 - `user_pipe_write` now converts kernel-image VAs using the runtime slide and a 128 MB window; `umhpipe` uses it for the 1-byte `selinux_state.enforcing` write. The fake/ksu paths use separate linear-map alias writes for `kdp_enable` and a -7-window zero plant for `selinux_state.enforcing`.
 - `selinux_state` layout on this build: `enforcing` at `+0`, `initialized` at `+2`; `-8` is `selinux_secmark_refcount` (`+0xffffffc00a665530`) and `-4` is a zero-size lockdep key. The 8-byte zero plants target `SELINUX_STATE_STATIC - 7` so `initialized` survives.
 - The legacy fixed-address `"umh"` mode is disabled because its workqueue heap addresses came from a 6.1 EZIF image. `"umhpipe"`, which discovers `system_unbound_wq`, its `pwq` and its pool at run time, is the supported path.
 - `KERNEL_PHYS_LOAD` is inferred from the Exynos target family (`0x80000000`); the boot chain (`sboot.bin`) was not extracted by the porter artifact, so this value is not independently confirmed from `sboot`. Direct-map aliases add the runtime `g_slide` to `KERNEL_PHYS_LOAD`, matching the repo `data_direct_addr` path; this physical-slide assumption is not yet verified on hardware.
 - `p0_fingerprint.h` is the CI-generated scaffold file. The timer target builds `cve-2026-98260-timer` and the app supervisor `.so`; no CVE-2026-43499 P0 exploit is built here.
-- The standalone timer binary has not been run on the device. Failed UAF attempts can leave the device unstable until reboot.
+- The first hardware run of the app payload (KernelSU-Next pair) stopped at `pipe addr leak failed`: the trace showed the `0xb8` pipe_inode_info request allocated from kmalloc-256 (`0x100`), but the port checked `0xc0`. `PIPE_INFO_ALLOC` is now `0x100`, and the artifact was rebuilt. A post-fix hardware run is still pending; the failed run left a parked timer holder until reboot.
 - Three KernelSU pairs were built by `ksu-build.yml` with `publish=false`, `target_release=5.15.197-android13-3-34492332`, `pair_kmi=android13-5.15.197` and `ddk_kmi=android13-5.15`. Each module carries vermagic `5.15.197-android13-3-34492332` and each daemon is AArch64. None are hardware-tested on SM-X510. The app supervisor and `timer.c` look for the staged daemon at `/data/local/tmp/ksud-s25u-kdp`, matching `su_daemon.c` and the other timer targets.
   - KernelSU `3.3.2` (run `53246065170`): module `android13-5.15.197_kernelsu-gts9fewifi-X510XXSGFZL3-kdp.ko` (523,672 bytes, SHA256 `a2c37ebad82508dc24224f02a215e9ff2866ce4d0683b6f6018c97bf2eb1d43a`); daemon `ksud-gts9fewifi-X510XXSGFZL3-kdp` (4,007,192 bytes, SHA256 `7f887e5fdc850b1ab47a85afc4269ac5ee0cc90b13df3884709acc1faf00eb91`).
   - KernelSU-Next `3.5.0` (run `53247685937`): module `android13-5.15.197_kernelsu-next-gts9fewifi-X510XXSGFZL3-kdp.ko` (646,368 bytes, SHA256 `ab6c9e42da7af7acf99ee75f8e74304593c2a7bddbb2e4d4855c7fda6a9c4206`); daemon `ksud-next-gts9fewifi-X510XXSGFZL3-kdp` (4,415,088 bytes, SHA256 `2a067d7d3053d8ac4a2533ae6fe3a0be99f152411d78eb05cd6c31a95c6d79f2`).
   - BakaSU `4.2.0-rc3` (run `53247701440`): module `android13-5.15.197_kernelsu-rsksu-gts9fewifi-X510XXSGFZL3-kdp.ko` (460,952 bytes, SHA256 `cdd7bdfec907123b71ff839706a05536dea8a81abf8da1d797df5bef7f891010`); daemon `ksud-rsksu-gts9fewifi-X510XXSGFZL3-kdp` (4,398,400 bytes, SHA256 `c04310ec2e3c5eebe1c912d79b90dad8b21191056f38a45652bf59ae89e34824`).
-- The feed rows `gts9fewifi-X510XXSGFZL3-cve-2026-98260-ksu`, `-ksun` and `-rsksu` in `support/targets-v3.json` serve `SM-X510` at release `5.15.197-android13-3-34492332`, with app artifact `artifacts/gts9fewifi-X510XXSGFZL3/cve-2026-98260-app.so` (4,447,640 bytes, SHA256 `ce62e5d77c055c66e5791cb572d228b2d2094331ec31a3a03aa8d7720fdb5f48`).
+- The feed rows `gts9fewifi-X510XXSGFZL3-cve-2026-98260-ksu`, `-ksun` and `-rsksu` in `support/targets-v3.json` serve `SM-X510` at release `5.15.197-android13-3-34492332`, with app artifact `artifacts/gts9fewifi-X510XXSGFZL3/cve-2026-98260-app.so` (4,447,640 bytes, SHA256 `157aea4aa8af74828bda30dc2b97bf4f2b590bfd8de06e05e0ccbf64068f2ac3`).
 
 ## Build
 

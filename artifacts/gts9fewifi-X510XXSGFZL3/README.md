@@ -17,4 +17,4 @@ name the timer feed serves, `cve-2026-98260-app.so`.
 
 Kernel release: `5.15.197-android13-3-34492332`.
 Artifact size: `4447640` bytes.
-SHA-256: `ce62e5d77c055c66e5791cb572d228b2d2094331ec31a3a03aa8d7720fdb5f48`.
+SHA-256: `157aea4aa8af74828bda30dc2b97bf4f2b590bfd8de06e05e0ccbf64068f2ac3`.

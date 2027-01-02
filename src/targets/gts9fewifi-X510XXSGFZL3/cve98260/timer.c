@@ -262,9 +262,11 @@ struct umh_subprocess_info
 #define POOL_NR_WORKERS_OFF 0x30
 #define POOL_NR_IDLE_OFF 0x34
 
-/* pipe_inode_info allocation (kmalloc) sizes seen in the trace. */
+/* pipe_inode_info allocation (kmalloc) sizes seen in the trace:
+ * sizeof(struct pipe_inode_info) is 0xb8; this kernel has no kmalloc-192
+ * cache, so a 184-byte request is served from kmalloc-256 (0x100). */
 #define PIPE_INFO_REQ 0xb8ULL
-#define PIPE_INFO_ALLOC 0xc0ULL
+#define PIPE_INFO_ALLOC 0x100ULL
 #define PIPE_BUFS_REQ 0x280ULL
 
 /* BTF-derived subprocess_info offsets (work_struct is 0x30). */
@@ -384,9 +386,9 @@ static void enable_events(void)
         "enable_event:kmem:kmem_cache_alloc\n",
         "enable_event:kmem:mm_page_free\n",
         "enable_event:kmem:mm_page_alloc\n",
-        /* pipe_inode_info is kmalloc(0xb8) (kmalloc-192); enable the
-         * kmalloc tracepoint (in the kmem group) so the pipe leak can see
-         * it. */
+        /* pipe_inode_info requests 0xb8 bytes (kmalloc-256 on this kernel);
+         * enable the kmalloc tracepoint (in the kmem group) so the pipe
+         * leak can see it. */
         "enable_event:kmem:kmalloc\n",
     };
     for (unsigned i = 0; i < sizeof(evs) / sizeof(evs[0]); i++)
@@ -3443,9 +3445,9 @@ int main(int argc, char **argv)
             }
 
             /*
-             * Fake work/subprocess_info live in the same stable user page.
-             * work at +0x100, umh_kernel_data at +0x800, fake pwq at
-             * +0xa00; none of them overlaps the pipe_buffer at +0x28.
+             * Fake work/subprocess_info in this stable user page: work +0x100,
+             * umh_kernel_data +0x800, fake pwq +0xa00, no overlap with
+             * pipe_buffer +0x28; non-NULL complete stops kfree of this page.
              */
             {
                 unsigned long long work = mark_va + 0x100;
