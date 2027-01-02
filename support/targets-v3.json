@@ -1336,6 +1336,42 @@
         "sha256": "7f887e5fdc850b1ab47a85afc4269ac5ee0cc90b13df3884709acc1faf00eb91",
         "version": "3.3.2"
       }
+    },
+    {
+      "payloadId": "gts9fewifi-X510XXSGFZL3-cve-2026-98260-ksun",
+      "displayName": "Galaxy Tab S9 FE (Wi-Fi) | X510XXSGFZL3 | CVE-2026-98260 | KernelSU-Next 3.5.0",
+      "models": ["SM-X510"],
+      "kernelVersions": ["5.15.197-android13-3-34492332"],
+      "flavor": "kernelsu-next",
+      "exploit": {
+        "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/artifacts/gts9fewifi-X510XXSGFZL3/cve-2026-98260-app.so",
+        "size": 4447640,
+        "sha256": "ce62e5d77c055c66e5791cb572d228b2d2094331ec31a3a03aa8d7720fdb5f48"
+      },
+      "kernelsu": {
+        "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-next-gts9fewifi-X510XXSGFZL3-kdp",
+        "size": 4415088,
+        "sha256": "2a067d7d3053d8ac4a2533ae6fe3a0be99f152411d78eb05cd6c31a95c6d79f2",
+        "version": "3.5.0"
+      }
+    },
+    {
+      "payloadId": "gts9fewifi-X510XXSGFZL3-cve-2026-98260-rsksu",
+      "displayName": "Galaxy Tab S9 FE (Wi-Fi) | X510XXSGFZL3 | CVE-2026-98260 | BakaSU 4.2.0-rc3",
+      "models": ["SM-X510"],
+      "kernelVersions": ["5.15.197-android13-3-34492332"],
+      "flavor": "resukisu",
+      "exploit": {
+        "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/artifacts/gts9fewifi-X510XXSGFZL3/cve-2026-98260-app.so",
+        "size": 4447640,
+        "sha256": "ce62e5d77c055c66e5791cb572d228b2d2094331ec31a3a03aa8d7720fdb5f48"
+      },
+      "kernelsu": {
+        "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/kernelsu/ksud-rsksu-gts9fewifi-X510XXSGFZL3-kdp",
+        "size": 4398400,
+        "sha256": "c04310ec2e3c5eebe1c912d79b90dad8b21191056f38a45652bf59ae89e34824",
+        "version": "4.2.0-rc3"
+      }
     }
   ]
 }
